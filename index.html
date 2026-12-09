@@ -640,41 +640,6 @@
         </div>
       </section>
 
-      <!-- ================= PROGRESS ================= -->
-      <section class="block" id="progress">
-        <div class="sec-head">
-          <h2 data-en="Campaign progress" data-my="Campaign တိုးတက်မှု">Campaign progress</h2>
-        </div>
-        <p class="sec-lede" data-en="My friend count below is as of Dec 9, 2026 — the days-left counter counts down live to the Feb 4 deadline. Every friend who joins and plays moves this forward." data-my="အောက်က သူငယ်ချင်းအရေအတွက်က Dec 9, 2026 အထိ အခြေအနေပါ — ကျန်တဲ့ရက် counter က Feb 4 နောက်ဆုံးရက်အထိ live ရေတွက်ပေးနေတယ်။ ဝင်ပြီး ကန်တဲ့သူတိုင်း ဒါကို ရှေ့တိုးစေတယ်။">My friend count below is as of Dec 9, 2026 — the days-left counter counts down live to the Feb 4 deadline. Every friend who joins and plays moves this forward.</p>
-
-        <div class="progress-panel">
-          <div class="progress-top">
-            <div>
-              <p class="progress-big"><span class="lime" id="friendsNow">5</span> <span class="of" data-en="of" data-my="/">of</span> <span id="friendsGoal">20</span></p>
-              <p class="progress-caption" id="progressCaption">friends have joined with my code so far.</p>
-            </div>
-            <div class="progress-days">
-              <div class="n" id="daysLeftBig">—</div>
-              <div class="t" data-en="days left · ends Feb 4, 2027" data-my="ရက် ကျန်သေးတယ် · Feb 4, 2027 ပြီးဆုံးမယ်">days left · ends Feb 4, 2027</div>
-            </div>
-          </div>
-
-          <div class="track" id="progressTrack" role="img" aria-label="Progress: 5 of 20 friends invited"><div class="fill" id="progressFill"></div></div>
-          <div class="track-labels"><span id="trackJoined">5 joined</span><span data-en="Goal: 20 friends" data-my="ပန်းတိုင်: သူငယ်ချင်း ၂၀">Goal: 20 friends</span></div>
-
-          <div class="milestones">
-            <div class="milestone">
-              <h4><span data-en="First Chance Deal" data-my="ပထမ Chance Deal">First Chance Deal</span> <span class="st open" id="ms1Status">Unlocked</span></h4>
-              <p id="ms1Text">With 5 friends now in, the first Chance Deal milestone is complete — rewards are claimed via Receive All in-game.</p>
-            </div>
-            <div class="milestone">
-              <h4><span data-en="Gift at 5 friends" data-my="သူငယ်ချင်း ၅ ယောက်မှာ ဆု">Gift at 5 friends</span> <span class="st open" id="ms2Status">Reached</span></h4>
-              <p id="ms2Text">The play-a-match milestones run from 1 to 5 friends — all five are now filled. Next stop is the full goal of 20 friends.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= REWARDS ================= -->
       <section class="block" id="rewards">
         <div class="sec-head">
@@ -754,7 +719,7 @@
       </div>
 
       <footer>
-        <p id="footNote">Friend count last checked on Dec 9, 2026 (5 of 20 friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.</p>
+        <p id="footNote">Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.</p>
         <p data-en="Unofficial fan invitation page. eFootball™ is a trademark of Konami Digital Entertainment. This page is not affiliated with or endorsed by KONAMI." data-my="ပရိသတ်လုပ်ထားတဲ့ inofficial ဖိတ်ခေါ် Page ပါ။ eFootball™ က Konami Digital Entertainment ရဲ့ trademark ဖြစ်ပြီး ဒီ Page က KONAMI နဲ့ ဆက်စပ်ခြင်း၊ ထောက်ခံခြင်း မရှိပါဘူး။">Unofficial fan invitation page. eFootball™ is a trademark of Konami Digital Entertainment. This page is not affiliated with or endorsed by KONAMI.</p>
       </footer>
     </main>
@@ -879,7 +844,7 @@
                 : "The play-a-match milestones run from 1 to 5 friends — " + n + " of the 5 are filled so far. After that, the next stop is the full goal of 20 friends.";
             },
             footNote: function (n, goal) {
-              return "Friend count last checked on Dec 9, 2026 (" + n + " of " + goal + " friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.";
+              return "Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.";
             },
           },
           my: {
@@ -920,7 +885,7 @@
                 : "ပွဲကန် milestone တွေက သူငယ်ချင်း ၁ ယောက်ကနေ ၅ ယောက်အထိ ရှိတယ် — အခု " + myDigits(n) + " ယောက် ပြည့်ပြီ။ နောက်ပန်းတိုင်က သူငယ်ချင်း ၂၀ ပြည့်ဖို့ပါ။";
             },
             footNote: function (n, goal) {
-              return "သူငယ်ချင်းအရေအတွက်ကို Dec 9, 2026 မှာ နောက်ဆုံးစစ်ထားတယ် (" + myDigits(goal) + " ထဲက " + myDigits(n) + " ယောက် ဝင်ပြီး); ကျန်တဲ့ရက် counter က Page ဖွင့်တိုင်း live တွက်ပေးတယ်။ Campaign ရက်၊ ဆုနဲ့ သတ်မှတ်ချက်တွေက ဂိမ်းထဲက Friend Invitation Campaign အတိုင်းပဲ။";
+              return "Campaign ရက်၊ ဆုနဲ့ သတ်မှတ်ချက်တွေက ဂိမ်းထဲက Friend Invitation Campaign အတိုင်းပဲ။";
             },
           }
         };
