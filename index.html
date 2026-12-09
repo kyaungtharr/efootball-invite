@@ -420,6 +420,70 @@
       }
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+      /* ---------- Owner adjust panel (hidden from visitors) ---------- */
+      .owner-backdrop {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(4, 9, 20, .68);
+        display: flex; align-items: flex-end; justify-content: center;
+        padding: 14px;
+      }
+      .owner-backdrop[hidden] { display: none; }
+      .owner-card {
+        background: var(--surface); color: var(--ink);
+        border-radius: 16px; width: 100%; max-width: 540px;
+        max-height: 88vh; overflow-y: auto;
+        padding: 20px 20px 22px; box-shadow: var(--shadow);
+      }
+      .owner-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .owner-head h3 { margin: 0; font-size: 20px; font-weight: 700; }
+      .owner-close {
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+        border-radius: 999px; width: 38px; height: 38px; flex: none;
+        font-size: 20px; line-height: 1; cursor: pointer;
+      }
+      .owner-note { color: var(--ink-soft); font-size: 14px; margin: 8px 0 16px; }
+      .owner-field {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        font-weight: 600; font-size: 15px; margin-bottom: 14px;
+      }
+      .owner-card input[type="number"] {
+        width: 110px; padding: 8px 10px;
+        border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font: inherit;
+      }
+      .owner-card input[type="number"]:disabled { opacity: .45; }
+      .owner-tier { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 6px; margin: 0 0 14px; }
+      .owner-tier legend { font-weight: 700; font-size: 14.5px; padding: 0 6px; }
+      .owner-tier label {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        font-size: 14.5px; font-weight: 600; margin-bottom: 10px;
+      }
+      .owner-tier label.owner-check { justify-content: flex-start; gap: 9px; }
+      .owner-tier label.owner-check input { width: 19px; height: 19px; accent-color: var(--lime-strong); }
+      .owner-apply {
+        width: 100%; background: var(--navy); color: #eef3fa;
+        border: 0; border-radius: 10px; cursor: pointer;
+        font: inherit; font-weight: 700; font-size: 16.5px;
+        padding: 13px 20px; min-height: 52px;
+      }
+      :root[data-theme="dark"] .owner-apply { background: var(--lime); color: var(--lime-ink); }
+      .owner-copy-config {
+        width: 100%; margin-top: 10px;
+        background: var(--surface); color: var(--ink);
+        border: 1.5px solid var(--navy); border-radius: 10px; cursor: pointer;
+        font: inherit; font-weight: 700; font-size: 15.5px;
+        padding: 12px 20px; min-height: 48px;
+      }
+      :root[data-theme="dark"] .owner-copy-config { border-color: var(--lime); }
+      .owner-export {
+        width: 100%; margin-top: 10px;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface-2); color: var(--ink);
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.5;
+        padding: 10px 12px; resize: vertical;
+      }
+      @media (min-width: 700px) { .owner-backdrop { align-items: center; } }
+
       @media (max-width: 860px) {
         .players { grid-template-columns: repeat(3, 1fr); }
         .steps { grid-template-columns: 1fr; }
@@ -567,8 +631,8 @@
         <div class="progress-panel">
           <div class="progress-top">
             <div>
-              <p class="progress-big"><span class="lime">5</span> <span class="of" data-en="of" data-my="/">of</span> 20</p>
-              <p class="progress-caption" data-en="friends have joined with my code so far." data-my="အခုထိ ကျွန်တော့် Code နဲ့ သူငယ်ချင်း ၅ ယောက် ဝင်ပြီးပြီ။">friends have joined with my code so far.</p>
+              <p class="progress-big"><span class="lime" id="friendsNow">5</span> <span class="of" data-en="of" data-my="/">of</span> <span id="friendsGoal">20</span></p>
+              <p class="progress-caption" id="progressCaption">friends have joined with my code so far.</p>
             </div>
             <div class="progress-days">
               <div class="n" id="daysLeftBig">—</div>
@@ -576,17 +640,17 @@
             </div>
           </div>
 
-          <div class="track" role="img" aria-label="Progress: 5 of 20 friends invited"><div class="fill"></div></div>
-          <div class="track-labels"><span data-en="5 joined" data-my="၅ ယောက် ဝင်ပြီး">5 joined</span><span data-en="Goal: 20 friends" data-my="ပန်းတိုင်: သူငယ်ချင်း ၂၀">Goal: 20 friends</span></div>
+          <div class="track" id="progressTrack" role="img" aria-label="Progress: 5 of 20 friends invited"><div class="fill" id="progressFill"></div></div>
+          <div class="track-labels"><span id="trackJoined">5 joined</span><span data-en="Goal: 20 friends" data-my="ပန်းတိုင်: သူငယ်ချင်း ၂၀">Goal: 20 friends</span></div>
 
           <div class="milestones">
             <div class="milestone">
-              <h4><span data-en="First Chance Deal" data-my="ပထမ Chance Deal">First Chance Deal</span> <span class="st open" data-en="Unlocked" data-my="ပွင့်ပြီ">Unlocked</span></h4>
-              <p data-en="With 5 friends now in, the first Chance Deal milestone is complete — rewards are claimed via Receive All in-game." data-my="သူငယ်ချင်း ၅ ယောက် ဝင်ပြီမို့ ပထမ Chance Deal milestone ပြည့်ပြီ — ဆုတွေကို ဂိမ်းထဲက Receive All နဲ့ ယူပါ။">With 5 friends now in, the first Chance Deal milestone is complete — rewards are claimed via Receive All in-game.</p>
+              <h4><span data-en="First Chance Deal" data-my="ပထမ Chance Deal">First Chance Deal</span> <span class="st open" id="ms1Status">Unlocked</span></h4>
+              <p id="ms1Text">With 5 friends now in, the first Chance Deal milestone is complete — rewards are claimed via Receive All in-game.</p>
             </div>
             <div class="milestone">
-              <h4><span data-en="Gift at 5 friends" data-my="သူငယ်ချင်း ၅ ယောက်မှာ ဆု">Gift at 5 friends</span> <span class="st open" data-en="Reached" data-my="ရောက်ပြီ">Reached</span></h4>
-              <p data-en="The play-a-match milestones run from 1 to 5 friends — all five are now filled. Next stop is the full goal of 20 friends." data-my="ပွဲကန် milestone တွေက သူငယ်ချင်း ၁ ယောက်ကနေ ၅ ယောက်အထိ ရှိတယ် — အခု ၅ ယောက်လုံး ပြည့်ပြီ။ နောက်ပန်းတိုင်က သူငယ်ချင်း ၂၀ ပြည့်ဖို့ပါ။">The play-a-match milestones run from 1 to 5 friends — all five are now filled. Next stop is the full goal of 20 friends.</p>
+              <h4><span data-en="Gift at 5 friends" data-my="သူငယ်ချင်း ၅ ယောက်မှာ ဆု">Gift at 5 friends</span> <span class="st open" id="ms2Status">Reached</span></h4>
+              <p id="ms2Text">The play-a-match milestones run from 1 to 5 friends — all five are now filled. Next stop is the full goal of 20 friends.</p>
             </div>
           </div>
         </div>
@@ -671,10 +735,27 @@
       </div>
 
       <footer>
-        <p data-en="Friend count last checked on Dec 9, 2026 (5 of 20 friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign." data-my="သူငယ်ချင်းအရေအတွက်ကို Dec 9, 2026 မှာ နောက်ဆုံးစစ်ထားတယ် (၂၀ ထဲက ၅ ယောက် ဝင်ပြီး); ကျန်တဲ့ရက် counter က Page ဖွင့်တိုင်း live တွက်ပေးတယ်။ Campaign ရက်၊ ဆုနဲ့ သတ်မှတ်ချက်တွေက ဂိမ်းထဲက Friend Invitation Campaign အတိုင်းပဲ။">Friend count last checked on Dec 9, 2026 (5 of 20 friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.</p>
+        <p id="footNote">Friend count last checked on Dec 9, 2026 (5 of 20 friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.</p>
         <p data-en="Unofficial fan invitation page. eFootball™ is a trademark of Konami Digital Entertainment. This page is not affiliated with or endorsed by KONAMI." data-my="ပရိသတ်လုပ်ထားတဲ့ inofficial ဖိတ်ခေါ် Page ပါ။ eFootball™ က Konami Digital Entertainment ရဲ့ trademark ဖြစ်ပြီး ဒီ Page က KONAMI နဲ့ ဆက်စပ်ခြင်း၊ ထောက်ခံခြင်း မရှိပါဘူး။">Unofficial fan invitation page. eFootball™ is a trademark of Konami Digital Entertainment. This page is not affiliated with or endorsed by KONAMI.</p>
       </footer>
     </main>
+
+    <!-- Owner adjust — hidden from visitors. Opens only with #owner at the
+         end of the page address, or by tapping the invitation code 5 times. -->
+    <div class="owner-backdrop" id="ownerPanel" hidden>
+      <div class="owner-card" role="dialog" aria-labelledby="ownerTitle">
+        <div class="owner-head">
+          <h3 id="ownerTitle">Owner adjust</h3>
+          <button type="button" class="owner-close" id="ownerClose" aria-label="Close owner panel">&times;</button>
+        </div>
+        <p class="owner-note">Visitors never see this panel. To open it again: add <b>#owner</b> to the end of the page address, or tap the invitation code 5 times.<br /><br /><b>To change prices / days yourself for everyone:</b> edit the numbers in the <b>CONFIG — EDIT HERE</b> block on GitHub (index.html → ✏️ Edit → search “EDIT HERE” → change the numbers → Commit). That is the lasting change.<br />This panel is a quick preview: tap Apply to check how new numbers look, then tap <b>Copy numbers for GitHub</b> and paste them over the CONFIG block — or just send the numbers in chat and ask for the update. Panel previews reset on reload.</p>
+        <label class="owner-field"><span>Friends joined (of 20)</span><input type="number" id="ownerFriends" min="0" max="20" step="1" inputmode="numeric" /></label>
+        <div id="ownerTiers"></div>
+        <button type="button" class="owner-apply" id="ownerApply">Apply preview</button>
+        <button type="button" class="owner-copy-config" id="ownerCopyConfig">Copy numbers for GitHub</button>
+        <textarea class="owner-export" id="ownerExport" readonly rows="9" aria-label="CONFIG numbers to paste on GitHub" hidden></textarea>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -683,19 +764,47 @@
         "use strict";
 
         /* ============================================================
-           CONFIG — OWNER, EDIT YOUR SERVICE TIERS HERE.
-           This is the ONE place prices, durations and slots live.
-           - chances : how many Chance Deals the pack delivers
-           - price   : price in Kyat (Ks)
-           - days    : how many days the pack takes to complete
-           - slots   : places left. Use a number (e.g. 3), 0 = Full,
-                       or null = Unlimited (never shows Full).
+           ★★★  EDIT HERE — OWNER, CHANGE PRICES / DAYS YOURSELF  ★★★
+           ============================================================
+           This CONFIG block is the ONLY place you ever need to edit.
+           Everything on the page — prices, days, slots, progress —
+           is read from the numbers below.
+
+           HOW TO EDIT IT YOURSELF ON GITHUB (about 1 minute):
+           1. Open github.com/kyaungtharr/efootball-invite
+           2. Tap  index.html  →  tap the ✏️ Edit (pencil) button
+           3. Press Ctrl+F (or Find) and search for:  EDIT HERE
+           4. Change ONLY the numbers after the ":" — do not delete
+              commas, quotes or brackets around them.
+           5. Tap "Commit changes" — the live page updates itself
+              in about 1 minute. Done. No need to ask anyone.
+
+           မြန်မာ — ကိုယ်တိုင်ပြင်နည်း:
+           GitHub မှာ index.html ကို Edit လုပ်ပြီး EDIT HERE လို့
+           ရှာပါ။ ဂဏန်းတွေပဲ ပြင်ပါ (ဈေး၊ ရက်၊ slot၊ သူငယ်ချင်း
+           အရေအတွက်)။ Comma နဲ့ ကွင်းတွေ မဖျက်ပါနဲ့။ ပြီးရင်
+           Commit changes နှိပ်ပါ — ၁ မိနစ်အတွင်း live ဖြစ်မယ်။
+
+           WHAT EACH NUMBER MEANS:
+           - friendsJoined : friends counted in Campaign progress
+           - friendsGoal   : progress goal (20)
+           - chances : Chance Deals the pack delivers
+           - price   : price in Kyat (Ks) — e.g. 15000 = 15,000 Ks
+           - days    : days the pack takes to complete
+                       (this is the "ရက်" on each pack card)
+           - slots   : places left — a number (e.g. 3),
+                       0 = Full (ordering disabled),
+                       null = Unlimited (never shows Full)
            ============================================================ */
         var CONFIG = {
           code: "M-CAQQJFFKRJT",
           messengerUrl: "https://m.me/christjrmm",
           messengerPageId: "718530878004169",
           messengerUsername: "christjrmm",
+          /* --- Campaign progress — edit these two numbers --- */
+          friendsJoined: 5,
+          friendsGoal: 20,
+          /* --- Service packs — edit price / days / slots here --- */
           tiers: [
             { nameEn: "Value Pack", nameMy: "တန်တဲ့ Pack", badgeEn: "Best value", badgeMy: "အတန်ဆုံး", chances: 10, price: 15000, days: 7, slots: 3 },
             { nameEn: "Quick Pack", nameMy: "အမြန် Pack", badgeEn: "Fastest", badgeMy: "အမြန်ဆုံး", chances: 8, price: 10000, days: 1, slots: null }
@@ -724,6 +833,25 @@
               return "Hi! I want to order the " + t.nameEn + ": " + t.chances + " Chances — " +
                 fmt(t.price) + " Ks (done within " + t.days + (t.days === 1 ? " day" : " days") +
                 "). Invitation code page: " + CONFIG.code;
+            },
+            friendsCaption: function (n) { return "friends have joined with my code so far."; },
+            trackJoined: function (n) { return n + " joined"; },
+            progressAria: function (n, goal) { return "Progress: " + n + " of " + goal + " friends invited"; },
+            statusUnlocked: "Unlocked",
+            statusReached: "Reached",
+            statusWaiting: "Waiting",
+            ms1Text: function (n) {
+              return n >= 1
+                ? "With " + n + (n === 1 ? " friend" : " friends") + " now in, the first Chance Deal milestone is complete — rewards are claimed via Receive All in-game."
+                : "The first Chance Deal milestone completes when the first friend joins and plays a match — rewards are claimed via Receive All in-game.";
+            },
+            ms2Text: function (n) {
+              return n >= 5
+                ? "The play-a-match milestones run from 1 to 5 friends — all five are now filled. Next stop is the full goal of 20 friends."
+                : "The play-a-match milestones run from 1 to 5 friends — " + n + " of the 5 are filled so far. After that, the next stop is the full goal of 20 friends.";
+            },
+            footNote: function (n, goal) {
+              return "Friend count last checked on Dec 9, 2026 (" + n + " of " + goal + " friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.";
             }
           },
           my: {
@@ -746,12 +874,37 @@
             orderMsg: function (t) {
               return "မင်္ဂလာပါ! " + t.nameMy + " မှာချင်ပါတယ်: " + t.chances + " Chances — " +
                 fmt(t.price) + " ကျပ် (" + t.days + " ရက်အတွင်း ပြီးမယ်)။ Code: " + CONFIG.code;
+            },
+            friendsCaption: function (n) { return "အခုထိ ကျွန်တော့် Code နဲ့ သူငယ်ချင်း " + myDigits(n) + " ယောက် ဝင်ပြီးပြီ။"; },
+            trackJoined: function (n) { return myDigits(n) + " ယောက် ဝင်ပြီး"; },
+            progressAria: function (n, goal) { return "တိုးတက်မှု: သူငယ်ချင်း " + myDigits(goal) + " ယောက်ထဲက " + myDigits(n) + " ယောက် ဝင်ပြီး"; },
+            statusUnlocked: "ပွင့်ပြီ",
+            statusReached: "ရောက်ပြီ",
+            statusWaiting: "မရောက်သေး",
+            ms1Text: function (n) {
+              return n >= 1
+                ? "သူငယ်ချင်း " + myDigits(n) + " ယောက် ဝင်ပြီမို့ ပထမ Chance Deal milestone ပြည့်ပြီ — ဆုတွေကို ဂိမ်းထဲက Receive All နဲ့ ယူပါ။"
+                : "ပထမ သူငယ်ချင်း ဝင်ပြီး ပွဲကန်ပြီးရင် ပထမ Chance Deal milestone ပြည့်မယ် — ဆုတွေကို ဂိမ်းထဲက Receive All နဲ့ ယူပါ။";
+            },
+            ms2Text: function (n) {
+              return n >= 5
+                ? "ပွဲကန် milestone တွေက သူငယ်ချင်း ၁ ယောက်ကနေ ၅ ယောက်အထိ ရှိတယ် — အခု ၅ ယောက်လုံး ပြည့်ပြီ။ နောက်ပန်းတိုင်က သူငယ်ချင်း ၂၀ ပြည့်ဖို့ပါ။"
+                : "ပွဲကန် milestone တွေက သူငယ်ချင်း ၁ ယောက်ကနေ ၅ ယောက်အထိ ရှိတယ် — အခု " + myDigits(n) + " ယောက် ပြည့်ပြီ။ နောက်ပန်းတိုင်က သူငယ်ချင်း ၂၀ ပြည့်ဖို့ပါ။";
+            },
+            footNote: function (n, goal) {
+              return "သူငယ်ချင်းအရေအတွက်ကို Dec 9, 2026 မှာ နောက်ဆုံးစစ်ထားတယ် (" + myDigits(goal) + " ထဲက " + myDigits(n) + " ယောက် ဝင်ပြီး); ကျန်တဲ့ရက် counter က Page ဖွင့်တိုင်း live တွက်ပေးတယ်။ Campaign ရက်၊ ဆုနဲ့ သတ်မှတ်ချက်တွေက ဂိမ်းထဲက Friend Invitation Campaign အတိုင်းပဲ။";
             }
           }
         };
 
         var lang = "en";
         var tiers = JSON.parse(JSON.stringify(CONFIG.tiers));
+        var state = { friends: CONFIG.friendsJoined, goal: CONFIG.friendsGoal };
+
+        function myDigits(n) {
+          var map = "၀၁၂၃၄၅၆၇၈၉";
+          return String(n).replace(/\d/g, function (d) { return map.charAt(Number(d)); });
+        }
 
         function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
         function S() { return STR[lang]; }
@@ -804,51 +957,55 @@
           var ua = navigator.userAgent || "";
           var isAndroid = /Android/i.test(ua);
           var isIOS = /iPhone|iPad|iPod/i.test(ua);
-          var isMobile = isAndroid || isIOS;
 
-          /* Desktop: no Messenger app deep link — open m.me in a new tab. */
-          if (!isMobile) {
+          /* Desktop: no Messenger app to hand off to — open m.me in a new tab. */
+          if (!isAndroid && !isIOS) {
             try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
             return;
           }
 
-          /* Mobile: try the Messenger app first via its native scheme.
-             fb-messenger://user-thread/<pageId> opens the Page chat
-             directly in the app when Messenger is installed. If the
-             app does not take over within 1.6s (page stays visible),
-             fall back to the m.me web link. */
+          /* Mobile: hand off to the Messenger app via its native scheme —
+             fb-messenger://user-thread/<pageId> opens this Page's chat in
+             the app. Give the app a full 2.5s to take over: a slow app
+             switch or a system app-chooser must not be overridden by the
+             web fallback. The moment this page hides or loses focus, the
+             app has taken over and the web fallback is cancelled for
+             good — it must never fire later and yank the visitor to the
+             web version after they return. Only if the page is still in
+             front of the visitor after 2.5s does m.me open. */
           var appUrl = isAndroid
             ? "intent://user-thread/" + pageId + "#Intent;scheme=fb-messenger;package=com.facebook.orca;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end"
             : "fb-messenger://user-thread/" + pageId;
 
-          var fallbackTimer = setTimeout(function () {
-            cleanup();
-            try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
-          }, 1600);
-
+          var handedOff = false;
           function cleanup() {
-            clearTimeout(fallbackTimer);
-            document.removeEventListener("visibilitychange", onHidden);
-            window.removeEventListener("blur", onHidden);
-            window.removeEventListener("pagehide", onHidden);
+            document.removeEventListener("visibilitychange", onVisibility);
+            window.removeEventListener("blur", markHandedOff);
+            window.removeEventListener("pagehide", markHandedOff);
           }
-          function onHidden() {
-            /* App opened — the browser went to background. */
-            if (document.hidden || true) cleanup();
-          }
-          document.addEventListener("visibilitychange", onHidden);
-          window.addEventListener("blur", onHidden);
-          window.addEventListener("pagehide", onHidden);
+          function markHandedOff() { handedOff = true; cleanup(); }
+          function onVisibility() { if (document.hidden) markHandedOff(); }
+          document.addEventListener("visibilitychange", onVisibility);
+          window.addEventListener("blur", markHandedOff);
+          window.addEventListener("pagehide", markHandedOff);
 
-          try { navigateTo(appUrl); } catch (e) {
+          setTimeout(function () {
             cleanup();
-            try { window.open(webUrl, "_blank", "noopener"); } catch (e2) {}
-          }
+            if (!handedOff && !document.hidden) {
+              try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
+            }
+          }, 2500);
+
+          try { navigateTo(appUrl); } catch (e) { /* fallback timer still runs */ }
         }
         function openMessengerDelayed() {
-          /* Keep the short delay so the toast is seen and the clipboard
-             write settles before we try to hand off to the app. */
-          setTimeout(openMessengerApp, 350);
+          /* Kept for compatibility — now opens IMMEDIATELY in the same
+             tap. Any setTimeout / Promise wait here breaks the handoff:
+             iOS and Android only treat a navigation as "from the tap"
+             while it happens synchronously inside the click handler.
+             The old 150ms delay is exactly why taps landed on the
+             Messenger website instead of the app. */
+          openMessengerApp();
         }
 
         /* ---------- Days left ---------- */
@@ -859,6 +1016,33 @@
           var b = document.getElementById("daysLeftBig");
           if (a) a.textContent = S().daysUnit(daysLeft);
           if (b) b.textContent = daysLeft;
+        }
+
+        /* ---------- Campaign progress (owner-adjustable) ---------- */
+        function renderProgress() {
+          var n = state.friends, goal = state.goal, s = S();
+          function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+          set("friendsNow", n);
+          set("friendsGoal", goal);
+          set("progressCaption", s.friendsCaption(n));
+          set("trackJoined", s.trackJoined(n));
+          var fill = document.getElementById("progressFill");
+          if (fill) fill.style.width = (goal > 0 ? Math.round((n / goal) * 100) : 0) + "%";
+          var track = document.getElementById("progressTrack");
+          if (track) track.setAttribute("aria-label", s.progressAria(n, goal));
+          var ms1 = document.getElementById("ms1Status");
+          if (ms1) {
+            ms1.className = "st " + (n >= 1 ? "open" : "waiting");
+            ms1.textContent = n >= 1 ? s.statusUnlocked : s.statusWaiting;
+          }
+          set("ms1Text", s.ms1Text(n));
+          var ms2 = document.getElementById("ms2Status");
+          if (ms2) {
+            ms2.className = "st " + (n >= 5 ? "open" : "waiting");
+            ms2.textContent = n >= 5 ? s.statusReached : s.statusWaiting;
+          }
+          set("ms2Text", s.ms2Text(n));
+          set("footNote", s.footNote(n, goal));
         }
 
         /* ---------- Services ---------- */
@@ -903,13 +1087,19 @@
               btn.addEventListener("click", function () {
                 var t = tiers[Number(btn.getAttribute("data-order"))];
                 if (!t || t.slots === 0) return;
-                copyText(S().orderMsg(t), function () {
-                  showToast(S().toastOrder);
-                  openMessengerDelayed();
-                }, function () {
-                  showToast(S().toastOrderFallback);
-                  openMessengerDelayed();
-                });
+                var msg = S().orderMsg(t);
+                /* Copy SYNCHRONOUSLY first (execCommand runs inside this
+                   tap), then open Messenger in the SAME tap. Waiting for
+                   the async Clipboard API before opening is what sent
+                   visitors to the website instead of the app — the
+                   browser no longer counted it as a tap. The async API
+                   still runs as a best-effort backup afterwards. */
+                var copiedSync = fallbackCopy(msg);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  try { navigator.clipboard.writeText(msg).catch(function () {}); } catch (e) {}
+                }
+                showToast(copiedSync ? S().toastOrder : S().toastOrderFallback);
+                openMessengerApp();
               });
             })(btns[j]);
           }
@@ -931,6 +1121,7 @@
           if (bEn) bEn.classList.toggle("active", lang === "en");
           if (bMy) bMy.classList.toggle("active", lang === "my");
           renderDays();
+          renderProgress();
           renderServices();
           updateThemeLabel();
         }
@@ -978,10 +1169,164 @@
           })(buttons[i]);
         }
 
+        /* ---------- Owner adjust panel ----------
+           Hidden from visitors: no button or link anywhere on the page.
+           The owner opens it with #owner at the end of the page address,
+           or by tapping the invitation code 5 times quickly. Edits apply
+           to this view only (same as the old panel) — lasting changes
+           still go through the CONFIG block above. */
+        var ownerPanel = document.getElementById("ownerPanel");
+        var ownerFriends = document.getElementById("ownerFriends");
+        var ownerTiers = document.getElementById("ownerTiers");
+        var lastSlots = [];
+        for (var li = 0; li < tiers.length; li++) {
+          lastSlots.push(typeof tiers[li].slots === "number" ? tiers[li].slots : 5);
+        }
+
+        function buildOwnerForm() {
+          if (ownerFriends) ownerFriends.value = state.friends;
+          if (!ownerTiers) return;
+          var html = "";
+          for (var i = 0; i < tiers.length; i++) {
+            var t = tiers[i];
+            var unlim = t.slots === null;
+            html += '<fieldset class="owner-tier"><legend>' + t.nameEn + '</legend>'
+              + '<label><span>Chances</span><input type="number" min="0" step="1" inputmode="numeric" data-f="chances" data-i="' + i + '" value="' + t.chances + '" /></label>'
+              + '<label><span>Price (Ks)</span><input type="number" min="0" step="500" inputmode="numeric" data-f="price" data-i="' + i + '" value="' + t.price + '" /></label>'
+              + '<label><span>Days to complete</span><input type="number" min="0" step="1" inputmode="numeric" data-f="days" data-i="' + i + '" value="' + t.days + '" /></label>'
+              + '<label><span>Slots left</span><input type="number" min="0" step="1" inputmode="numeric" data-f="slots" data-i="' + i + '" value="' + (unlim ? lastSlots[i] : t.slots) + '"' + (unlim ? " disabled" : "") + ' /></label>'
+              + '<label class="owner-check"><input type="checkbox" data-f="unlimited" data-i="' + i + '"' + (unlim ? " checked" : "") + ' /><span>Unlimited slots</span></label>'
+              + '</fieldset>';
+          }
+          ownerTiers.innerHTML = html;
+          var checks = ownerTiers.querySelectorAll('[data-f="unlimited"]');
+          for (var c = 0; c < checks.length; c++) {
+            (function (chk) {
+              chk.addEventListener("change", function () {
+                var idx = Number(chk.getAttribute("data-i"));
+                var slotInput = ownerTiers.querySelector('[data-f="slots"][data-i="' + idx + '"]');
+                if (!slotInput) return;
+                if (chk.checked) {
+                  var v = parseInt(slotInput.value, 10);
+                  if (!isNaN(v)) lastSlots[idx] = v;
+                  slotInput.disabled = true;
+                } else {
+                  /* Restore the last real number — never slam to 0 = Full. */
+                  slotInput.disabled = false;
+                  slotInput.value = lastSlots[idx];
+                }
+              });
+            })(checks[c]);
+          }
+        }
+
+        function openOwner() {
+          buildOwnerForm();
+          if (ownerPanel) ownerPanel.hidden = false;
+        }
+        function closeOwner() {
+          if (ownerPanel) ownerPanel.hidden = true;
+        }
+        function applyOwner() {
+          var f = ownerFriends ? parseInt(ownerFriends.value, 10) : NaN;
+          if (!isNaN(f)) state.friends = Math.max(0, Math.min(state.goal, f));
+          if (ownerTiers) {
+            for (var i = 0; i < tiers.length; i++) {
+              var get = function (field) { return ownerTiers.querySelector('[data-f="' + field + '"][data-i="' + i + '"]'); };
+              var chEl = get("chances"), prEl = get("price"), dyEl = get("days"), slEl = get("slots"), unEl = get("unlimited");
+              if (!chEl || !prEl || !dyEl || !slEl || !unEl) continue;
+              var ch = parseInt(chEl.value, 10); if (!isNaN(ch) && ch >= 0) tiers[i].chances = ch;
+              var pr = parseInt(prEl.value, 10); if (!isNaN(pr) && pr >= 0) tiers[i].price = pr;
+              var dy = parseInt(dyEl.value, 10); if (!isNaN(dy) && dy >= 0) tiers[i].days = dy;
+              if (unEl.checked) {
+                tiers[i].slots = null;
+              } else {
+                var sl = parseInt(slEl.value, 10);
+                tiers[i].slots = isNaN(sl) ? lastSlots[i] : Math.max(0, sl);
+                lastSlots[i] = tiers[i].slots;
+              }
+            }
+          }
+          renderProgress();
+          renderServices();
+          closeOwner();
+          showToast(lang === "my" ? "Owner ပြင်ဆင်မှု ပြီးပါပြီ — ဒီ view မှာပဲ မြင်ရမယ်။" : "Owner changes applied — this view only.");
+        }
+        /* Build a ready-to-paste CONFIG snippet from the panel's current
+           numbers, so the owner can carry a preview over to GitHub
+           himself (paste over the CONFIG block) instead of the numbers
+           vanishing on reload. */
+        function readOwnerForm() {
+          var out = { friends: state.friends, tiers: JSON.parse(JSON.stringify(tiers)) };
+          var f = ownerFriends ? parseInt(ownerFriends.value, 10) : NaN;
+          if (!isNaN(f)) out.friends = Math.max(0, Math.min(state.goal, f));
+          if (ownerTiers) {
+            for (var i = 0; i < out.tiers.length; i++) {
+              var get = function (field) { return ownerTiers.querySelector('[data-f="' + field + '"][data-i="' + i + '"]'); };
+              var chEl = get("chances"), prEl = get("price"), dyEl = get("days"), slEl = get("slots"), unEl = get("unlimited");
+              if (!chEl || !prEl || !dyEl || !slEl || !unEl) continue;
+              var ch = parseInt(chEl.value, 10); if (!isNaN(ch) && ch >= 0) out.tiers[i].chances = ch;
+              var pr = parseInt(prEl.value, 10); if (!isNaN(pr) && pr >= 0) out.tiers[i].price = pr;
+              var dy = parseInt(dyEl.value, 10); if (!isNaN(dy) && dy >= 0) out.tiers[i].days = dy;
+              if (unEl.checked) { out.tiers[i].slots = null; }
+              else { var sl = parseInt(slEl.value, 10); out.tiers[i].slots = isNaN(sl) ? lastSlots[i] : Math.max(0, sl); }
+            }
+          }
+          return out;
+        }
+        function configSnippet(d) {
+          var lines = [];
+          lines.push("friendsJoined: " + d.friends + ",");
+          lines.push("friendsGoal: " + state.goal + ",");
+          lines.push("tiers: [");
+          for (var i = 0; i < d.tiers.length; i++) {
+            var t = d.tiers[i];
+            lines.push('  { nameEn: "' + t.nameEn + '", nameMy: "' + t.nameMy + '", badgeEn: "' + t.badgeEn + '", badgeMy: "' + t.badgeMy + '", chances: ' + t.chances + ", price: " + t.price + ", days: " + t.days + ", slots: " + (t.slots === null ? "null" : t.slots) + " }" + (i < d.tiers.length - 1 ? "," : ""));
+          }
+          lines.push("]");
+          return lines.join("\n");
+        }
+        function copyOwnerConfig() {
+          var text = configSnippet(readOwnerForm());
+          var box = document.getElementById("ownerExport");
+          if (box) { box.hidden = false; box.value = text; box.select(); }
+          copyText(text, function () {
+            showToast(lang === "my" ? "နံပါတ်တွေ ကူးပြီးပါပြီ — GitHub မှာ CONFIG ထဲ ထည့်ပါ။" : "Numbers copied — paste them into CONFIG on GitHub.");
+          }, function () {
+            showToast(lang === "my" ? "အောက်က box ထဲက နံပါတ်တွေကို ကိုယ်တိုင် ကူးပါ။" : "Copy the numbers from the box below.");
+          });
+        }
+        var ownerCloseBtn = document.getElementById("ownerClose");
+        var ownerApplyBtn = document.getElementById("ownerApply");
+        var ownerCopyBtn = document.getElementById("ownerCopyConfig");
+        if (ownerCloseBtn) ownerCloseBtn.addEventListener("click", closeOwner);
+        if (ownerApplyBtn) ownerApplyBtn.addEventListener("click", applyOwner);
+        if (ownerCopyBtn) ownerCopyBtn.addEventListener("click", copyOwnerConfig);
+        if (ownerPanel) {
+          ownerPanel.addEventListener("click", function (e) { if (e.target === ownerPanel) closeOwner(); });
+        }
+
+        /* Secret owner access: tap the invitation code 5 times within 2s. */
+        var codeEl = document.getElementById("inviteCode");
+        var tapTimes = [];
+        if (codeEl) {
+          codeEl.addEventListener("click", function () {
+            var now = Date.now();
+            tapTimes.push(now);
+            tapTimes = tapTimes.filter(function (t) { return now - t < 2000; });
+            if (tapTimes.length >= 5) {
+              tapTimes = [];
+              if (ownerPanel && ownerPanel.hidden) openOwner(); else closeOwner();
+            }
+          });
+        }
+
         /* ---------- Init ---------- */
         renderDays();
+        renderProgress();
         renderServices();
         updateThemeLabel();
+        if (window.location.hash === "#owner") openOwner();
       })();
     </script>
   </body>
