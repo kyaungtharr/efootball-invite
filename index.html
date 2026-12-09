@@ -316,10 +316,11 @@
       html[data-lang="my"] .pay-label { letter-spacing: 0; text-transform: none; font-size: 14px; }
       .pay-badges { display: flex; gap: 8px; flex-wrap: wrap; }
       .pay-badge {
-        display: inline-flex; align-items: center; gap: 8px;
+        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 2px;
         border: 1px solid var(--line); border-radius: 10px; padding: 7px 13px;
         font-weight: 700; font-size: 15px; background: var(--surface);
       }
+      .pay-badge .pay-name { font-weight: 600; font-size: 13.5px; color: var(--ink-soft); }
       .pay-badge .dotp { width: 10px; height: 10px; border-radius: 3px; flex: none; }
       .pay-badge.kpay .dotp { background: #0057a8; }
       /* WavePay: only the icon carries the logo colours (yellow + dark blue);
@@ -589,7 +590,7 @@
 
         <div class="contact-band">
           <h3 data-en="In a hurry? Reach me right away" data-my="အမြန်လိုရင် ချက်ချင်း ဆက်သွယ်ပါ">In a hurry? Reach me right away</h3>
-          <p data-en="One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number." data-my="နံပါတ်တစ်ခုတည်းပဲ — Viber, WhatsApp ဒါမှမဟုတ် ဖုန်းခေါ်ပါ။ KPay / WavePay ငွေလွှဲရမယ့် နံပါတ်လည်း ဒါပဲ။">One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number.</p>
+          <p data-en="One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number (account name: Naing Htay Zaw)." data-my="နံပါတ်တစ်ခုတည်းပဲ — Viber, WhatsApp ဒါမှမဟုတ် ဖုန်းခေါ်ပါ။ KPay / WavePay ငွေလွှဲရမယ့် နံပါတ်လည်း ဒါပဲ (အကောင့်နာမည် Naing Htay Zaw)။">One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number (account name: Naing Htay Zaw).</p>
           <div class="contact-row">
             <a class="contact-btn" href="viber://chat?number=%2B959428998811">
               <span class="cicon viber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
@@ -826,6 +827,9 @@
           /* Payment + fast-contact number — KPay, WavePay, Viber,
              WhatsApp and normal calls all use this one number. */
           phone: "09428998811",
+          /* Account holder name shown on the KPay / WavePay badges —
+             customers send money to this name on that number. */
+          payName: "Naing Htay Zaw",
           /* --- Campaign progress — edit these two numbers --- */
           friendsJoined: 5,
           friendsGoal: 20,
@@ -848,7 +852,7 @@
             full: "Full",
             order: "Order on Telegram",
             payLabel: "Pay with",
-            payNote: "Pay to 09428998811 with KPay or WavePay, then tap Order — Telegram opens with your order text ready to send.",
+            payNote: "Pay to Naing Htay Zaw — 09428998811 with KPay or WavePay, then tap Order — Telegram opens with your order text ready to send.",
             toastCode: "Code copied — see you in-game",
             toastOrder: "Opening Telegram… your order text is ready — just tap Send there.",
             toastOrderFallback: "Opening Telegram — please type your order there if it is not prefilled.",
@@ -889,7 +893,7 @@
             full: "ပြည့်သွားပါပြီ",
             order: "Telegram မှာ မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
-            payNote: "KPay / WavePay နဲ့ 09428998811 ကို ငွေလွှဲပြီး Order နှိပ်ပါ — Telegram ပွင့်လာပြီး မှာယူစာ အဆင်သင့် ပေါ်နေမယ်။",
+            payNote: "KPay / WavePay နဲ့ Naing Htay Zaw — 09428998811 ကို ငွေလွှဲပြီး Order နှိပ်ပါ — Telegram ပွင့်လာပြီး မှာယူစာ အဆင်သင့် ပေါ်နေမယ်။",
             toastCode: "Code ကူးပြီးပါပြီ — ဂိမ်းထဲမှာ တွေ့ကြမယ်",
             toastOrder: "Telegram ဖွင့်နေပါတယ်… မှာယူစာ အဆင်သင့်ပါ — Send နှိပ်ပြီး မှာယူပါ။",
             toastOrderFallback: "Telegram ဖွင့်နေပါတယ် — မှာယူစာ မပေါ်ရင် အဲဒီမှာ ကိုယ်တိုင် ရိုက်ထည့်ပြီး မှာယူပေးပါ။",
@@ -1058,8 +1062,8 @@
               + '</div>'
               + '<div class="pay-row"><p class="pay-label">' + s.payLabel + '</p>'
               + '<div class="pay-badges">'
-              + '<span class="pay-badge kpay"><span class="dotp"></span>KPay <span class="pay-num">' + CONFIG.phone + '</span></span>'
-              + '<span class="pay-badge wave"><span class="dotp"></span>WavePay <span class="pay-num">' + CONFIG.phone + '</span></span>'
+              + '<span class="pay-badge kpay"><span class="dotp"></span>KPay <span class="pay-name">' + CONFIG.payName + '</span> <span class="pay-num">' + CONFIG.phone + '</span></span>'
+              + '<span class="pay-badge wave"><span class="dotp"></span>WavePay <span class="pay-name">' + CONFIG.payName + '</span> <span class="pay-num">' + CONFIG.phone + '</span></span>'
               + '</div><p class="pay-note">' + s.payNote + '</p></div>'
               + '<button class="order-btn" type="button" data-order="' + i + '"' + (isFull ? " disabled" : "") + '>'
               + (isFull ? s.full : (msgSvg + s.order))
