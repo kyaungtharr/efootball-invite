@@ -420,137 +420,6 @@
       }
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-      /* ---------- Proof page (separate view, opened via #proof) ---------- */
-      #mainHero[hidden], #mainContent[hidden], #proofView[hidden] { display: none; }
-      .toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .proof-link {
-        display: inline-flex; align-items: center; gap: 8px;
-        background: var(--lime); color: var(--lime-ink); text-decoration: none;
-        border: 1px solid var(--lime); border-radius: 999px; padding: 7px 15px;
-        font-size: 14.5px; font-weight: 700; min-height: 40px;
-      }
-      .proof-link svg { width: 16px; height: 16px; }
-      .proof-link:hover { background: #cbf254; }
-
-      .proof-hero { background: var(--navy); color: #eef3fa; }
-      .proof-hero-inner { padding-top: 20px; padding-bottom: 34px; }
-      .back-link {
-        display: inline-flex; align-items: center; gap: 8px;
-        background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.2);
-        color: #eef3fa; text-decoration: none; border-radius: 999px; padding: 7px 15px;
-        font-size: 14.5px; font-weight: 700; min-height: 40px;
-      }
-      .back-link svg { width: 16px; height: 16px; }
-      .proof-hero h1 {
-        font-family: "Barlow Condensed", "Noto Sans Myanmar", sans-serif;
-        font-weight: 700; text-transform: uppercase;
-        font-size: clamp(38px, 7vw, 64px); line-height: 1.08; margin: 16px 0 8px;
-      }
-      html[data-lang="my"] .proof-hero h1 { text-transform: none; line-height: 1.3; font-size: clamp(32px, 6vw, 52px); }
-      .proof-hero h1 .hl { color: var(--lime); }
-      .proof-hero .sub { font-size: clamp(17px, 2.4vw, 20px); font-weight: 500; color: #dbe6f5; max-width: 640px; margin: 8px 0 0; }
-
-      .count-pill {
-        flex: none; font-size: 13px; font-weight: 700;
-        background: var(--surface-2); color: var(--ink);
-        border-radius: 999px; padding: 5px 12px;
-      }
-      .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .proof-item {
-        margin: 0; background: var(--surface); border: 1px solid var(--line);
-        border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
-      }
-      .proof-item button {
-        display: block; width: 100%; padding: 0; border: 0; background: var(--surface-2);
-        cursor: zoom-in; min-height: 0;
-      }
-      .proof-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-      .proof-item figcaption { padding: 12px 14px; font-size: 14.5px; color: var(--ink-soft); }
-      .proof-item figcaption b { color: var(--ink); display: block; font-size: 15.5px; }
-      .empty-state {
-        border: 1.5px dashed var(--line); border-radius: 14px;
-        padding: 26px 22px; text-align: center; color: var(--ink-soft);
-        background: var(--surface);
-      }
-      .empty-state svg { width: 34px; height: 34px; margin: 0 auto 10px; display: block; color: var(--lime-strong); }
-      .empty-state p { margin: 0 auto; max-width: 520px; font-size: 15.5px; }
-      .empty-state p b { color: var(--ink); display: block; font-size: 16.5px; margin-bottom: 3px; }
-      .privacy-note {
-        display: flex; gap: 12px; align-items: flex-start;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-        padding: 15px 17px; margin-top: 14px; font-size: 15px; color: var(--ink-soft);
-      }
-      .privacy-note svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--lime-strong); }
-      .privacy-note b { color: var(--ink); }
-
-      .history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-      .history-item {
-        display: flex; gap: 16px; align-items: flex-start;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        padding: 18px 20px; box-shadow: var(--shadow);
-      }
-      .history-item .h-dot {
-        flex: none; width: 13px; height: 13px; border-radius: 50%;
-        background: var(--lime-strong); margin-top: 7px;
-        box-shadow: 0 0 0 4px rgba(127,184,0,.18);
-      }
-      .history-item h3 { margin: 0 0 3px; font-size: 18.5px; font-weight: 700; line-height: 1.3; }
-      .history-item .h-dates {
-        font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; color: var(--lime-strong);
-      }
-      .history-item p { margin: 5px 0 0; color: var(--ink-soft); font-size: 15px; max-width: 680px; }
-      .history-item .st { margin-left: auto; }
-
-      /* Proof teaser band on the main page */
-      .proof-teaser {
-        margin: 46px 0 0; background: var(--surface); border: 1.5px solid var(--lime-strong);
-        border-radius: 16px; padding: 24px; box-shadow: var(--shadow);
-        display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
-      }
-      .proof-teaser .deal-icon {
-        flex: none; width: 52px; height: 52px; border-radius: 12px;
-        background: var(--navy); display: grid; place-items: center;
-      }
-      .proof-teaser .deal-icon svg { width: 28px; height: 28px; }
-      .proof-teaser .pt-text { flex: 1 1 300px; }
-      .proof-teaser h2 {
-        font-family: "Barlow Condensed", "Noto Sans Myanmar", sans-serif; text-transform: uppercase;
-        font-size: clamp(26px, 4.5vw, 36px); margin: 0 0 4px; font-weight: 700; line-height: 1.15;
-      }
-      html[data-lang="my"] .proof-teaser h2 { text-transform: none; }
-      .proof-teaser p { margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 620px; }
-      .proof-teaser .proof-link { background: var(--navy); color: #eef3fa; border-color: var(--navy); padding: 11px 20px; min-height: 48px; font-size: 16px; }
-      :root[data-theme="dark"] .proof-teaser .proof-link { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
-      .proof-teaser .proof-link:hover { filter: brightness(1.15); background: var(--navy); }
-      :root[data-theme="dark"] .proof-teaser .proof-link:hover { background: #cbf254; }
-
-      /* Lightbox — tap a proof screenshot to see it full-size */
-      .lightbox {
-        position: fixed; inset: 0; z-index: 70;
-        background: rgba(4, 9, 20, .92);
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        padding: 18px; gap: 12px;
-      }
-      .lightbox[hidden] { display: none; }
-      .lightbox img { max-width: 100%; max-height: calc(100vh - 150px); border-radius: 10px; object-fit: contain; }
-      .lightbox .lb-caption { color: #dbe6f5; font-size: 15px; text-align: center; max-width: 640px; margin: 0; }
-      .lightbox .lb-bar { display: flex; gap: 10px; align-items: center; }
-      .lightbox button {
-        background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #eef3fa;
-        border-radius: 999px; padding: 9px 18px; cursor: pointer;
-        font: inherit; font-weight: 700; font-size: 15px; min-height: 44px;
-      }
-      .lightbox button:hover { background: rgba(255,255,255,.2); }
-
-      @media (max-width: 860px) {
-        .proof-grid { grid-template-columns: repeat(2, 1fr); }
-      }
-      @media (max-width: 560px) {
-        .proof-grid { grid-template-columns: 1fr; }
-        .history-item { flex-wrap: wrap; }
-        .history-item .st { margin-left: 29px; }
-      }
-
       /* ---------- Owner adjust panel (hidden from visitors) ---------- */
       .owner-backdrop {
         position: fixed; inset: 0; z-index: 60;
@@ -653,10 +522,6 @@
             <button type="button" id="langMy">မြန်မာ</button>
           </div>
           <div class="toolbar-actions">
-            <a class="proof-link" href="#proof">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
-              <span data-en="Proof &amp; history" data-my="Proof နဲ့ မှတ်တမ်း">Proof &amp; history</span>
-            </a>
             <button class="theme-btn" type="button" id="themeToggle" aria-label="Toggle light / dark mode">
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
               <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -860,21 +725,6 @@
         </div>
       </section>
 
-      <!-- ================= PROOF TEASER ================= -->
-      <div class="proof-teaser">
-        <div class="deal-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#b8e62e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
-        </div>
-        <div class="pt-text">
-          <h2 data-en="Proof &amp; service history" data-my="Proof နဲ့ Service မှတ်တမ်း">Proof &amp; service history</h2>
-          <p data-en="See the real screenshots behind this service — orders received, payments, and completed Chance Deals — plus the record of past events." data-my="ဒီ Service ရဲ့ အစစ် Screenshot တွေ ကြည့်ပါ — အလုပ်အပ်ထားတာ၊ ငွေပေးချေထားတာ၊ ပြီးမြောက်သွားတဲ့ Chance Deal တွေ၊ ပြီးတော့ အရင် Event တွေရဲ့ မှတ်တမ်း။">See the real screenshots behind this service — orders received, payments, and completed Chance Deals — plus the record of past events.</p>
-        </div>
-        <a class="proof-link" href="#proof">
-          <span data-en="View proof page" data-my="Proof Page ကြည့်မယ်">View proof page</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
       <!-- ================= CTA ================= -->
       <div class="cta">
         <h2 data-en="Ready to start?" data-my="စတင်ဖို့ အဆင်သင့်ပဲလား?">Ready to start?</h2>
@@ -892,121 +742,6 @@
       </footer>
     </main>
 
-    <!-- ================= PROOF PAGE (separate view, #proof) ================= -->
-    <div id="proofView" hidden>
-      <header class="proof-hero">
-        <div class="wrap proof-hero-inner">
-          <div class="toolbar">
-            <a class="back-link" href="#" id="proofBack">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              <span data-en="Back to campaign page" data-my="Campaign Page သို့ ပြန်သွားမယ်">Back to campaign page</span>
-            </a>
-            <div class="toolbar-actions">
-              <div class="lang-switch" role="group" aria-label="Language / ဘာသာစကား">
-                <button type="button" id="langEn2" class="active">EN</button>
-                <button type="button" id="langMy2">မြန်မာ</button>
-              </div>
-              <button class="theme-btn" type="button" id="themeToggle2" aria-label="Toggle light / dark mode">
-                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                <span data-en="Dark" data-my="အမှောင်">Dark</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="campaign-strip">
-            <span class="dot" aria-hidden="true"></span>
-            <span data-en="GG Vault — Invitation Service" data-my="GG Vault — Invitation Service">GG Vault — Invitation Service</span>
-          </div>
-          <h1 data-en='Proof &amp; <span class=hl>service history</span>' data-my='<span class=hl>Proof</span> နဲ့ Service မှတ်တမ်း'>Proof &amp; <span class="hl">service history</span></h1>
-          <p class="sub" data-en="Real screenshots from real work — every order, payment and finished job for this service, in one place. Tap any screenshot to see it full-size." data-my="အလုပ်အစစ်က Screenshot အစစ်တွေ — ဒီ Service အတွက် အလုပ်အပ်တာ၊ ငွေပေးချေတာ၊ အလုပ်ပြီးတာ အားလုံးကို တစ်နေရာတည်းမှာ စုထားတယ်။ Screenshot ကို နှိပ်ရင် အကြီးကြီး ကြည့်လို့ရတယ်။">Real screenshots from real work — every order, payment and finished job for this service, in one place. Tap any screenshot to see it full-size.</p>
-        </div>
-      </header>
-
-      <main class="wrap">
-        <!-- Orders received -->
-        <section class="block">
-          <div class="sec-head">
-            <h2 data-en="Orders received" data-my="အလုပ်အပ်ထားတဲ့ မှတ်တမ်း">Orders received</h2>
-            <span class="count-pill" id="countOrders">0</span>
-          </div>
-          <p class="sec-lede" data-en="Screenshots of clients placing their orders — the Telegram chats where each job started." data-my="Client တွေ အလုပ်အပ်တဲ့ Screenshot တွေ — အလုပ်တစ်ခုချင်းစီ စတင်ခဲ့တဲ့ Telegram စကားပြောခန်းတွေ။">Screenshots of clients placing their orders — the Telegram chats where each job started.</p>
-          <div class="proof-grid" id="proofOrders"></div>
-          <div class="empty-state" id="emptyOrders">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.6-4.6a2 2 0 0 0-2.8 0L6 18"/></svg>
-            <p><b data-en="No order screenshots yet" data-my="အလုပ်အပ် Screenshot မရှိသေးပါ">No order screenshots yet</b><span data-en="Real order screenshots will be added here as clients place orders — nothing on this page is staged or faked." data-my="Client တွေ အလုပ်အပ်လာတာနဲ့ အစစ် Screenshot တွေ ဒီမှာ ထည့်သွားမယ် — ဒီ Page မှာ အတု လုပ်ထားတာ ဘာမှမရှိပါဘူး။">Real order screenshots will be added here as clients place orders — nothing on this page is staged or faked.</span></p>
-          </div>
-        </section>
-
-        <!-- Payments -->
-        <section class="block">
-          <div class="sec-head">
-            <h2 data-en="Payments" data-my="ငွေပေးချေမှု မှတ်တမ်း">Payments</h2>
-            <span class="count-pill" id="countPayments">0</span>
-          </div>
-          <p class="sec-lede" data-en="KPay and WavePay payment confirmations for the orders above." data-my="အထက်က အလုပ်တွေအတွက် KPay နဲ့ WavePay ငွေပေးချေမှု အတည်ပြုချက်တွေ။">KPay and WavePay payment confirmations for the orders above.</p>
-          <div class="proof-grid" id="proofPayments"></div>
-          <div class="empty-state" id="emptyPayments">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.6-4.6a2 2 0 0 0-2.8 0L6 18"/></svg>
-            <p><b data-en="No payment screenshots yet" data-my="ငွေပေးချေမှု Screenshot မရှိသေးပါ">No payment screenshots yet</b><span data-en="Real payment confirmations will be added here as payments come in." data-my="ငွေပေးချေမှု ရောက်လာတာနဲ့ အစစ် အတည်ပြုချက် Screenshot တွေ ဒီမှာ ထည့်သွားမယ်။">Real payment confirmations will be added here as payments come in.</span></p>
-          </div>
-          <div class="privacy-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <p style="margin:0"><b data-en="Client privacy comes first. " data-my="Client ရဲ့ privacy က အရင်ပါ။ ">Client privacy comes first. </b><span data-en="Names, phone numbers and transaction IDs are blurred on every payment screenshot before it is posted here." data-my="Payment Screenshot တိုင်းကို ဒီမှာ မတင်ခင် နာမည်၊ ဖုန်းနံပါတ်နဲ့ transaction ID တွေကို မှုန်ဝါး (blur) လုပ်ထားပါတယ်။">Names, phone numbers and transaction IDs are blurred on every payment screenshot before it is posted here.</span></p>
-          </div>
-        </section>
-
-        <!-- Completed work -->
-        <section class="block">
-          <div class="sec-head">
-            <h2 data-en="Completed work" data-my="အလုပ်ပြီးမြောက်မှု မှတ်တမ်း">Completed work</h2>
-            <span class="count-pill" id="countCompleted">0</span>
-          </div>
-          <p class="sec-lede" data-en="The finished results — Chance Deals delivered and Epics landed on clients' accounts." data-my="ပြီးမြောက်သွားတဲ့ ရလဒ်တွေ — Chance Deal တွေ ရောက်သွားပြီး Client အကောင့်တွေမှာ Epic တွေ ကျလာတာ။">The finished results — Chance Deals delivered and Epics landed on clients' accounts.</p>
-          <div class="proof-grid" id="proofCompleted"></div>
-          <div class="empty-state" id="emptyCompleted">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.6-4.6a2 2 0 0 0-2.8 0L6 18"/></svg>
-            <p><b data-en="No completion screenshots yet" data-my="အလုပ်ပြီး Screenshot မရှိသေးပါ">No completion screenshots yet</b><span data-en="Screenshots of delivered Chance Deals will be added here as jobs are completed." data-my="အလုပ်တွေ ပြီးသွားတာနဲ့ Chance Deal ရောက်သွားတဲ့ Screenshot တွေ ဒီမှာ ထည့်သွားမယ်။">Screenshots of delivered Chance Deals will be added here as jobs are completed.</span></p>
-          </div>
-        </section>
-
-        <!-- Service history -->
-        <section class="block">
-          <div class="sec-head">
-            <h2 data-en="Service history" data-my="Service မှတ်တမ်း">Service history</h2>
-          </div>
-          <p class="sec-lede" data-en="Every campaign this service has run, current one first. Proof screenshots from earlier events will be added under their event as they are collected." data-my="ဒီ Service လုပ်ခဲ့တဲ့ Campaign တိုင်း၊ အခုဟာ အရင်ဆုံး။ အရင် Event တွေရဲ့ Proof Screenshot တွေကို စုမိတာနဲ့ သက်ဆိုင်ရာ Event အောက်မှာ ထည့်သွားမယ်။">Every campaign this service has run, current one first. Proof screenshots from earlier events will be added under their event as they are collected.</p>
-          <ol class="history-list" id="historyList"></ol>
-          <div class="empty-state" id="emptyHistory" style="margin-top:12px">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            <p><b data-en="Earlier events not added yet" data-my="အရင် Event တွေ မထည့်ရသေးပါ">Earlier events not added yet</b><span data-en="Proof from previous events will be posted here — send the screenshots and they will appear under their event." data-my="အရင် Event တွေရဲ့ Proof တွေ ဒီမှာ တင်သွားမယ် — Screenshot တွေ ပို့ပေးရင် သက်ဆိုင်ရာ Event အောက်မှာ ပေါ်လာမယ်။">Proof from previous events will be posted here — send the screenshots and they will appear under their event.</span></p>
-          </div>
-        </section>
-
-        <div class="cta">
-          <h2 data-en="Want your name on this page?" data-my="ဒီ Page မှာ ကိုယ့်မှတ်တမ်း ပါချင်လား?">Want your name on this page?</h2>
-          <p data-en="Order a pack on the campaign page and your order, payment and finished Chance Deals join the proof wall." data-my="Campaign Page မှာ Pack မှာလိုက်ရင် ကိုယ့်အလုပ်၊ ငွေပေးချေမှုနဲ့ ပြီးသွားတဲ့ Chance Deal တွေ ဒီ Proof မှာ ပါလာမယ်။">Order a pack on the campaign page and your order, payment and finished Chance Deals join the proof wall.</p>
-          <a class="proof-link" href="#" style="margin:0 auto">
-            <span data-en="Go to the campaign page" data-my="Campaign Page သို့ သွားမယ်">Go to the campaign page</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-
-        <footer>
-          <p data-en="Proof screenshots are posted with client details blurred for privacy. Unofficial fan service page — eFootball™ is a trademark of Konami Digital Entertainment; this page is not affiliated with or endorsed by KONAMI." data-my="Proof Screenshot တွေကို Client အသေးစိတ် မှုန်ဝါးလုပ်ပြီး privacy ကာကွယ်ကာ တင်ထားပါတယ်။ ပရိသတ်လုပ်ထားတဲ့ inofficial Service Page ပါ — eFootball™ က Konami Digital Entertainment ရဲ့ trademark ဖြစ်ပြီး ဒီ Page က KONAMI နဲ့ ဆက်စပ်ခြင်း၊ ထောက်ခံခြင်း မရှိပါဘူး။">Proof screenshots are posted with client details blurred for privacy. Unofficial fan service page — eFootball™ is a trademark of Konami Digital Entertainment; this page is not affiliated with or endorsed by KONAMI.</p>
-        </footer>
-      </main>
-    </div>
-
-    <!-- Lightbox for proof screenshots -->
-    <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Screenshot viewer">
-      <img id="lbImg" alt="" />
-      <p class="lb-caption" id="lbCaption"></p>
-      <div class="lb-bar">
-        <button type="button" id="lbPrev">← <span data-en="Prev" data-my="အရင်">Prev</span></button>
-        <button type="button" id="lbClose" data-en="Close" data-my="ပိတ်မယ်">Close</button>
-        <button type="button" id="lbNext"><span data-en="Next" data-my="နောက်">Next</span> →</button>
-      </div>
     </div>
 
     <!-- Owner adjust — hidden from visitors. Opens only with #owner at the
@@ -1079,21 +814,6 @@
           tiers: [
             { nameEn: "Value Pack", nameMy: "တန်တဲ့ Pack", badgeEn: "Best value", badgeMy: "အတန်ဆုံး", chances: 10, price: 15000, days: 7, slots: 3 },
             { nameEn: "Quick Pack", nameMy: "အမြန် Pack", badgeEn: "Fastest", badgeMy: "အမြန်ဆုံး", chances: 8, price: 10000, days: 1, slots: null }
-          ],
-          /* --- Proof page (#proof) — REAL screenshots only, never fake ones.
-             To add a proof: save the (blurred) screenshot under assets/,
-             then add one line below, e.g.
-             { src: "assets/proof-order-1.jpg", titleEn: "Value Pack order", titleMy: "Value Pack အလုပ်အပ်", noteEn: "Ordered via Telegram", noteMy: "Telegram ကနေ မှာထားတာ" }
-             Leave a list empty and the page shows its "not added yet" note. --- */
-          proofs: {
-            orders: [],
-            payments: [],
-            completed: []
-          },
-          /* --- Service history on the proof page, newest first.
-             Add earlier events here as their proof is collected. --- */
-          history: [
-            { titleEn: "Friend Invitation Campaign — Invitation Service", titleMy: "Friend Invitation Campaign — Invitation Service", period: "Dec 3, 2026 – Feb 4, 2027", current: true, noteEn: "The current campaign on the main page: Value Pack (10 Chances, 15,000 Ks, 7 days) and Quick Pack (8 Chances, 10,000 Ks, 1 day), paid by KPay or WavePay, ordered via Telegram (@itzm3rei).", noteMy: "Main Page မှာ လက်ရှိ Campaign: Value Pack (10 Chances, 15,000 ကျပ်, ၇ ရက်) နဲ့ Quick Pack (8 Chances, 10,000 ကျပ်, ၁ ရက်) — KPay / WavePay နဲ့ ပေးချေပြီး Telegram (@itzm3rei) ကနေ မှာယူရတယ်။" }
           ]
         };
 
@@ -1117,8 +837,7 @@
             copyCode: "Copy code",
             orderMsg: function (t) {
               return "Hi! I want to order the " + t.nameEn + ": " + t.chances + " Chances — " +
-                fmt(t.price) + " Ks (done within " + t.days + (t.days === 1 ? " day" : " days") +
-                "). Invitation code page: " + CONFIG.code;
+                fmt(t.price) + " Ks (done within " + t.days + (t.days === 1 ? " day" : " days") + ").";
             },
             friendsCaption: function (n) { return "friends have joined with my code so far."; },
             trackJoined: function (n) { return n + " joined"; },
@@ -1139,9 +858,6 @@
             footNote: function (n, goal) {
               return "Friend count last checked on Dec 9, 2026 (" + n + " of " + goal + " friends joined); the days-left counter is calculated live each time this page opens. Campaign dates, rewards and conditions are as published for the in-game Friend Invitation Campaign.";
             },
-            photosCount: function (n) { return n + (n === 1 ? " screenshot" : " screenshots"); },
-            statusCurrent: "Running now",
-            viewScreenshot: "View screenshot"
           },
           my: {
             themeToLight: "အလင်း", themeToDark: "အမှောင်",
@@ -1162,7 +878,7 @@
             copyCode: "Code ကူးမယ်",
             orderMsg: function (t) {
               return "မင်္ဂလာပါ! " + t.nameMy + " မှာချင်ပါတယ်: " + t.chances + " Chances — " +
-                fmt(t.price) + " ကျပ် (" + t.days + " ရက်အတွင်း ပြီးမယ်)။ Code: " + CONFIG.code;
+                fmt(t.price) + " ကျပ် (" + t.days + " ရက်အတွင်း ပြီးမယ်)။";
             },
             friendsCaption: function (n) { return "အခုထိ ကျွန်တော့် Code နဲ့ သူငယ်ချင်း " + myDigits(n) + " ယောက် ဝင်ပြီးပြီ။"; },
             trackJoined: function (n) { return myDigits(n) + " ယောက် ဝင်ပြီး"; },
@@ -1183,9 +899,6 @@
             footNote: function (n, goal) {
               return "သူငယ်ချင်းအရေအတွက်ကို Dec 9, 2026 မှာ နောက်ဆုံးစစ်ထားတယ် (" + myDigits(goal) + " ထဲက " + myDigits(n) + " ယောက် ဝင်ပြီး); ကျန်တဲ့ရက် counter က Page ဖွင့်တိုင်း live တွက်ပေးတယ်။ Campaign ရက်၊ ဆုနဲ့ သတ်မှတ်ချက်တွေက ဂိမ်းထဲက Friend Invitation Campaign အတိုင်းပဲ။";
             },
-            photosCount: function (n) { return "Screenshot " + myDigits(n) + " ပုံ"; },
-            statusCurrent: "လက်ရှိ လုပ်နေတယ်",
-            viewScreenshot: "Screenshot ကြည့်မယ်"
           }
         };
 
@@ -1379,8 +1092,6 @@
           renderDays();
           renderProgress();
           renderServices();
-          renderProofs();
-          renderHistory();
           updateThemeLabel();
         }
         var bEn = document.getElementById("langEn");
@@ -1586,124 +1297,11 @@
           });
         }
 
-        /* ---------- Proof page ----------
-           Galleries render from CONFIG.proofs (empty = the "not added
-           yet" note shows). Every screenshot button feeds one shared
-           lightbox list so Prev / Next walk all proof images in order. */
-        var lbItems = [];
-        function escHtml(x) {
-          return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        }
-        function renderProofGallery(gridId, emptyId, countId, list) {
-          var grid = document.getElementById(gridId);
-          var empty = document.getElementById(emptyId);
-          var count = document.getElementById(countId);
-          if (count) count.textContent = S().photosCount(list.length);
-          if (!grid) return;
-          if (empty) empty.hidden = list.length > 0;
-          var html = "";
-          for (var i = 0; i < list.length; i++) {
-            var p = list[i];
-            var title = lang === "my" ? (p.titleMy || p.titleEn || "") : (p.titleEn || "");
-            var note = lang === "my" ? (p.noteMy || p.noteEn || "") : (p.noteEn || "");
-            var idx = lbItems.length;
-            lbItems.push({ src: p.src, caption: (title + (note ? " — " + note : "")).trim() });
-            html += '<figure class="proof-item"><button type="button" data-lb="' + idx + '" aria-label="' + escHtml(S().viewScreenshot + ": " + title) + '">'
-              + '<img src="' + escHtml(p.src) + '" alt="' + escHtml(title) + '" loading="lazy" /></button>'
-              + '<figcaption><b>' + escHtml(title) + '</b>' + escHtml(note) + '</figcaption></figure>';
-          }
-          grid.innerHTML = html;
-          var btns = grid.querySelectorAll("[data-lb]");
-          for (var j = 0; j < btns.length; j++) {
-            (function (btn) {
-              btn.addEventListener("click", function () { openLightbox(Number(btn.getAttribute("data-lb"))); });
-            })(btns[j]);
-          }
-        }
-        function renderProofs() {
-          lbItems = [];
-          var P = CONFIG.proofs || { orders: [], payments: [], completed: [] };
-          renderProofGallery("proofOrders", "emptyOrders", "countOrders", P.orders || []);
-          renderProofGallery("proofPayments", "emptyPayments", "countPayments", P.payments || []);
-          renderProofGallery("proofCompleted", "emptyCompleted", "countCompleted", P.completed || []);
-        }
-        function renderHistory() {
-          var list = document.getElementById("historyList");
-          var empty = document.getElementById("emptyHistory");
-          if (!list) return;
-          var H = CONFIG.history || [];
-          var past = 0;
-          var html = "";
-          for (var i = 0; i < H.length; i++) {
-            var h = H[i];
-            if (!h.current) past++;
-            var title = lang === "my" ? (h.titleMy || h.titleEn || "") : (h.titleEn || "");
-            var note = lang === "my" ? (h.noteMy || h.noteEn || "") : (h.noteEn || "");
-            html += '<li class="history-item"><span class="h-dot" aria-hidden="true"></span><div>'
-              + '<h3>' + escHtml(title) + '</h3>'
-              + '<span class="h-dates">' + escHtml(h.period || "") + '</span>'
-              + '<p>' + escHtml(note) + '</p></div>'
-              + (h.current ? '<span class="st open">' + escHtml(S().statusCurrent) + '</span>' : '')
-              + '</li>';
-          }
-          list.innerHTML = html;
-          if (empty) empty.hidden = past > 0;
-        }
-
-        /* ---------- Lightbox ---------- */
-        var lbIndex = 0;
-        var lightbox = document.getElementById("lightbox");
-        function showLbItem() {
-          var item = lbItems[lbIndex];
-          if (!item || !lightbox) return;
-          var img = document.getElementById("lbImg");
-          var cap = document.getElementById("lbCaption");
-          if (img) { img.src = item.src; img.alt = item.caption; }
-          if (cap) cap.textContent = item.caption;
-          var prev = document.getElementById("lbPrev");
-          var next = document.getElementById("lbNext");
-          if (prev) prev.style.visibility = lbItems.length > 1 ? "visible" : "hidden";
-          if (next) next.style.visibility = lbItems.length > 1 ? "visible" : "hidden";
-        }
-        function openLightbox(i) {
-          if (!lbItems.length || !lightbox) return;
-          lbIndex = Math.max(0, Math.min(lbItems.length - 1, i));
-          lightbox.hidden = false;
-          showLbItem();
-        }
-        function closeLightbox() { if (lightbox) lightbox.hidden = true; }
-        var lbClose = document.getElementById("lbClose");
-        var lbPrev = document.getElementById("lbPrev");
-        var lbNext = document.getElementById("lbNext");
-        if (lbClose) lbClose.addEventListener("click", closeLightbox);
-        if (lbPrev) lbPrev.addEventListener("click", function () { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; showLbItem(); });
-        if (lbNext) lbNext.addEventListener("click", function () { lbIndex = (lbIndex + 1) % lbItems.length; showLbItem(); });
-        if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
-
-        /* ---------- View routing ----------
-           #proof shows the proof page; anything else shows the campaign
-           page (#owner still opens the owner panel on top of it). */
-        function applyRoute() {
-          var proof = window.location.hash === "#proof";
-          var hero = document.getElementById("mainHero");
-          var main = document.getElementById("mainContent");
-          var view = document.getElementById("proofView");
-          if (hero) hero.hidden = proof;
-          if (main) main.hidden = proof;
-          if (view) view.hidden = !proof;
-          if (proof) window.scrollTo(0, 0);
-        }
-        window.addEventListener("hashchange", applyRoute);
-
         /* ---------- Init ---------- */
         renderDays();
         renderProgress();
         renderServices();
-        renderProofs();
-        renderHistory();
         updateThemeLabel();
-        applyRoute();
         if (window.location.hash === "#owner") openOwner();
       })();
     </script>
