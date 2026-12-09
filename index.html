@@ -322,9 +322,14 @@
       }
       .pay-badge .dotp { width: 10px; height: 10px; border-radius: 3px; flex: none; }
       .pay-badge.kpay .dotp { background: #0057a8; }
-      /* WavePay in its own logo colours: brand yellow badge, dark-blue wordmark */
-      .pay-badge.wave { background: #ffd200; border-color: #e6bd00; color: #003087; }
-      .pay-badge.wave .dotp { background: #003087; }
+      /* WavePay: only the icon carries the logo colours (yellow + dark blue);
+         the badge text and background stay the same as KPay. */
+      .pay-badge.wave .dotp {
+        width: 14px; height: 14px; border-radius: 50%;
+        background: radial-gradient(circle at center, #003087 0 3px, #ffd200 3.5px);
+        border: 1px solid #e6bd00;
+      }
+      .pay-badge .pay-num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; }
       .pay-note { color: var(--ink-soft); font-size: 14px; margin: 9px 0 0; }
       .order-btn {
         margin-top: 18px; width: 100%;
@@ -340,6 +345,38 @@
       .order-btn:active:not(:disabled) { transform: scale(.98); }
       .order-btn svg { width: 18px; height: 18px; }
       .order-btn:disabled { background: var(--surface-2); color: var(--ink-soft); cursor: not-allowed; }
+
+      /* Fast contact — Viber / WhatsApp / Call, all one number */
+      .contact-band {
+        margin-top: 22px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px 22px; box-shadow: var(--shadow);
+      }
+      .contact-band h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+      .contact-band p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+      .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .contact-btn {
+        flex: 1 1 150px;
+        display: inline-flex; align-items: center; gap: 10px;
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+        background: var(--surface); color: var(--ink); text-decoration: none;
+        font-weight: 700; font-size: 16px; min-height: 52px;
+        transition: filter .18s ease, transform .18s ease;
+      }
+      .contact-btn:hover { filter: brightness(1.05); }
+      .contact-btn:active { transform: scale(.98); }
+      .contact-btn .cicon {
+        flex: none; width: 34px; height: 34px; border-radius: 9px;
+        display: grid; place-items: center; color: #fff;
+      }
+      .contact-btn .cicon svg { width: 19px; height: 19px; }
+      .contact-btn .cicon.viber { background: #7360f2; }
+      .contact-btn .cicon.whatsapp { background: #25d366; }
+      .contact-btn .cicon.call { background: var(--navy); }
+      .contact-btn .cnum {
+        display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; font-weight: 600; color: var(--ink-soft);
+      }
 
       /* Rewards */
       .reward-banner {
@@ -549,6 +586,25 @@
         <p class="sec-lede" data-en="Do not want to hunt for new players yourself? Pick a pack — I run the invitations for you and the Chance Deals land on your account within the pack period." data-my="ကစားသမားအသစ် ကိုယ်တိုင် ရှာမနေချင်ဘူးလား? Pack တစ်ခုရွေးပါ — Invitation တွေကို ကျွန်တော် လုပ်ပေးပြီး Pack ကာလအတွင်း Chance Deal တွေ သင့်အကောင့်ထဲ ရောက်လာမယ်။">Do not want to hunt for new players yourself? Pick a pack — I run the invitations for you and the Chance Deals land on your account within the pack period.</p>
 
         <div class="svc-grid" id="svcGrid"></div>
+
+        <div class="contact-band">
+          <h3 data-en="In a hurry? Reach me right away" data-my="အမြန်လိုရင် ချက်ချင်း ဆက်သွယ်ပါ">In a hurry? Reach me right away</h3>
+          <p data-en="One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number." data-my="နံပါတ်တစ်ခုတည်းပဲ — Viber, WhatsApp ဒါမှမဟုတ် ဖုန်းခေါ်ပါ။ KPay / WavePay ငွေလွှဲရမယ့် နံပါတ်လည်း ဒါပဲ။">One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number.</p>
+          <div class="contact-row">
+            <a class="contact-btn" href="viber://chat?number=%2B959428998811">
+              <span class="cicon viber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <span>Viber<span class="cnum">09428998811</span></span>
+            </a>
+            <a class="contact-btn" href="https://wa.me/959428998811" target="_blank" rel="noopener">
+              <span class="cicon whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <span>WhatsApp<span class="cnum">09428998811</span></span>
+            </a>
+            <a class="contact-btn" href="tel:+959428998811">
+              <span class="cicon call" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><span data-en="Call" data-my="ဖုန်းခေါ်">Call</span><span class="cnum">09428998811</span></span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- ================= HOW IT WORKS ================= -->
@@ -767,6 +823,9 @@
              was suspended, so Telegram is now the order contact. */
           telegramUrl: "https://t.me/itzm3rei",
           telegramUsername: "itzm3rei",
+          /* Payment + fast-contact number — KPay, WavePay, Viber,
+             WhatsApp and normal calls all use this one number. */
+          phone: "09428998811",
           /* --- Campaign progress — edit these two numbers --- */
           friendsJoined: 5,
           friendsGoal: 20,
@@ -789,7 +848,7 @@
             full: "Full",
             order: "Order on Telegram",
             payLabel: "Pay with",
-            payNote: "Tap Order — Telegram opens with your order text ready to send. I will reply there with the payment details privately.",
+            payNote: "Pay to 09428998811 with KPay or WavePay, then tap Order — Telegram opens with your order text ready to send.",
             toastCode: "Code copied — see you in-game",
             toastOrder: "Opening Telegram… your order text is ready — just tap Send there.",
             toastOrderFallback: "Opening Telegram — please type your order there if it is not prefilled.",
@@ -830,7 +889,7 @@
             full: "ပြည့်သွားပါပြီ",
             order: "Telegram မှာ မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
-            payNote: "Order ကို နှိပ်ပါ — Telegram ပွင့်လာပြီး မှာယူစာ အဆင်သင့် ပေါ်နေမယ်။ အဲဒီမှာ Send နှိပ်လိုက်ရင် ငွေပေးချေမှု အသေးစိတ် သီးသန့် ပြန်ပို့ပေးပါမယ်။",
+            payNote: "KPay / WavePay နဲ့ 09428998811 ကို ငွေလွှဲပြီး Order နှိပ်ပါ — Telegram ပွင့်လာပြီး မှာယူစာ အဆင်သင့် ပေါ်နေမယ်။",
             toastCode: "Code ကူးပြီးပါပြီ — ဂိမ်းထဲမှာ တွေ့ကြမယ်",
             toastOrder: "Telegram ဖွင့်နေပါတယ်… မှာယူစာ အဆင်သင့်ပါ — Send နှိပ်ပြီး မှာယူပါ။",
             toastOrderFallback: "Telegram ဖွင့်နေပါတယ် — မှာယူစာ မပေါ်ရင် အဲဒီမှာ ကိုယ်တိုင် ရိုက်ထည့်ပြီး မှာယူပေးပါ။",
@@ -999,8 +1058,8 @@
               + '</div>'
               + '<div class="pay-row"><p class="pay-label">' + s.payLabel + '</p>'
               + '<div class="pay-badges">'
-              + '<span class="pay-badge kpay"><span class="dotp"></span>KPay</span>'
-              + '<span class="pay-badge wave"><span class="dotp"></span>WavePay</span>'
+              + '<span class="pay-badge kpay"><span class="dotp"></span>KPay <span class="pay-num">' + CONFIG.phone + '</span></span>'
+              + '<span class="pay-badge wave"><span class="dotp"></span>WavePay <span class="pay-num">' + CONFIG.phone + '</span></span>'
               + '</div><p class="pay-note">' + s.payNote + '</p></div>'
               + '<button class="order-btn" type="button" data-order="' + i + '"' + (isFull ? " disabled" : "") + '>'
               + (isFull ? s.full : (msgSvg + s.order))
