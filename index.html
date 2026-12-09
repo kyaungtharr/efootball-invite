@@ -322,7 +322,9 @@
       }
       .pay-badge .dotp { width: 10px; height: 10px; border-radius: 3px; flex: none; }
       .pay-badge.kpay .dotp { background: #0057a8; }
-      .pay-badge.wave .dotp { background: #f7b500; }
+      /* WavePay in its own logo colours: brand yellow badge, dark-blue wordmark */
+      .pay-badge.wave { background: #ffd200; border-color: #e6bd00; color: #003087; }
+      .pay-badge.wave .dotp { background: #003087; }
       .pay-note { color: var(--ink-soft); font-size: 14px; margin: 9px 0 0; }
       .order-btn {
         margin-top: 18px; width: 100%;
@@ -770,7 +772,7 @@
           friendsGoal: 20,
           /* --- Service packs — edit price / days / slots here --- */
           tiers: [
-            { nameEn: "Value Pack", nameMy: "တန်တဲ့ Pack", badgeEn: "Best value", badgeMy: "အတန်ဆုံး", chances: 10, price: 15000, days: 7, slots: 3 },
+            { nameEn: "Value Pack", nameMy: "တန်တဲ့ Pack", badgeEn: "Best value", badgeMy: "အတန်ဆုံး", chances: 10, price: 15000, days: 7, slots: 0 },
             { nameEn: "Quick Pack", nameMy: "အမြန် Pack", badgeEn: "Fastest", badgeMy: "အမြန်ဆုံး", chances: 8, price: 10000, days: 1, slots: null }
           ]
         };
