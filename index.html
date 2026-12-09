@@ -798,8 +798,12 @@
            ============================================================ */
         var CONFIG = {
           code: "M-CAQQJFFKRJT",
-          messengerUrl: "https://m.me/christjrmm",
-          messengerPageId: "718530878004169",
+          /* Messenger goes to the owner's PERSONAL profile — Christ Junior
+             (username christjrmm, ID 61571317841081) — NOT the Facebook Page.
+             The m.me link uses the numeric ID so it always lands on the
+             personal profile, never the Page inbox. */
+          messengerUrl: "https://m.me/61571317841081",
+          messengerUserId: "61571317841081",
           messengerUsername: "christjrmm",
           /* --- Campaign progress — edit these two numbers --- */
           friendsJoined: 5,
@@ -953,7 +957,7 @@
         }
         function openMessengerApp() {
           var webUrl = CONFIG.messengerUrl;
-          var pageId = CONFIG.messengerPageId;
+          var userId = CONFIG.messengerUserId;
           var ua = navigator.userAgent || "";
           var isAndroid = /Android/i.test(ua);
           var isIOS = /iPhone|iPad|iPod/i.test(ua);
@@ -965,8 +969,9 @@
           }
 
           /* Mobile: hand off to the Messenger app via its native scheme —
-             fb-messenger://user-thread/<pageId> opens this Page's chat in
-             the app. Give the app a full 2.5s to take over: a slow app
+             fb-messenger://user-thread/<userId> opens the chat with
+             Christ Junior's personal profile (ID 61571317841081) in
+             the app — not the Facebook Page inbox. Give the app a full 2.5s to take over: a slow app
              switch or a system app-chooser must not be overridden by the
              web fallback. The moment this page hides or loses focus, the
              app has taken over and the web fallback is cancelled for
@@ -974,8 +979,8 @@
              web version after they return. Only if the page is still in
              front of the visitor after 2.5s does m.me open. */
           var appUrl = isAndroid
-            ? "intent://user-thread/" + pageId + "#Intent;scheme=fb-messenger;package=com.facebook.orca;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end"
-            : "fb-messenger://user-thread/" + pageId;
+            ? "intent://user-thread/" + userId + "#Intent;scheme=fb-messenger;package=com.facebook.orca;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end"
+            : "fb-messenger://user-thread/" + userId;
 
           var handedOff = false;
           function cleanup() {
