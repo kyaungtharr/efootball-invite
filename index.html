@@ -339,37 +339,6 @@
       .order-btn svg { width: 18px; height: 18px; }
       .order-btn:disabled { background: var(--surface-2); color: var(--ink-soft); cursor: not-allowed; }
 
-      /* Owner adjust panel */
-      .adjust {
-        margin-top: 14px; background: var(--surface); border: 1px dashed var(--line);
-        border-radius: 14px; padding: 6px 20px 18px;
-      }
-      .adjust summary {
-        cursor: pointer; font-weight: 700; font-size: 16px; padding: 12px 0 6px;
-        display: flex; align-items: center; gap: 9px; list-style: none;
-      }
-      .adjust summary::-webkit-details-marker { display: none; }
-      .adjust summary svg { width: 18px; height: 18px; flex: none; }
-      .adjust-note { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; max-width: 640px; }
-      .adjust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      .adjust-tier { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
-      .adjust-tier h4 { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; }
-      .adj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .adj-field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
-      .adj-field input[type="number"] {
-        width: 100%; font: inherit; font-size: 16px; font-weight: 600;
-        background: var(--surface); color: var(--ink);
-        border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
-      }
-      .adj-field input[type="number"]:disabled { opacity: .45; }
-      .adj-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
-      .adj-check input { width: 19px; height: 19px; accent-color: var(--lime-strong); }
-      .adj-reset {
-        margin-top: 14px; background: transparent; color: var(--ink);
-        border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
-        font: inherit; font-weight: 700; font-size: 14.5px; padding: 9px 16px; min-height: 42px;
-      }
-
       /* Rewards */
       .reward-banner {
         display: flex; gap: 16px; align-items: flex-start;
@@ -458,7 +427,6 @@
         .rules { grid-template-columns: 1fr; }
         .milestones { grid-template-columns: 1fr; }
         .svc-grid { grid-template-columns: 1fr; }
-        .adjust-grid { grid-template-columns: 1fr; }
         .progress-days { text-align: left; }
       }
       @media (max-width: 560px) {
@@ -513,16 +481,6 @@
         <p class="sec-lede" data-en="Do not want to hunt for new players yourself? Pick a pack — I run the invitations for you and the Chance Deals land on your account within the pack period." data-my="ကစားသမားအသစ် ကိုယ်တိုင် ရှာမနေချင်ဘူးလား? Pack တစ်ခုရွေးပါ — Invitation တွေကို ကျွန်တော် လုပ်ပေးပြီး Pack ကာလအတွင်း Chance Deal တွေ သင့်အကောင့်ထဲ ရောက်လာမယ်။">Do not want to hunt for new players yourself? Pick a pack — I run the invitations for you and the Chance Deals land on your account within the pack period.</p>
 
         <div class="svc-grid" id="svcGrid"></div>
-
-        <details class="adjust" id="adjustPanel">
-          <summary>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-            <span data-en="Owner: adjust prices, duration &amp; slots" data-my="ပိုင်ရှင်: ဈေး၊ ကြာချိန်နဲ့ နေရာ ပြင်ရန်">Owner: adjust prices, duration &amp; slots</span>
-          </summary>
-          <p class="adjust-note" data-en="Type new numbers and the cards above update straight away. To keep your numbers for good, set the same values in the CONFIG block at the top of this page's script — that is the one place the prices, durations and slot counts live." data-my="နံပါတ်အသစ်တွေ ရိုက်ထည့်ရင် အပေါ်က Card တွေ ချက်ချင်း ပြောင်းသွားမယ်။ အမြဲတမ်း ထားချင်ရင် ဒီ Page ရဲ့ Script ထိပ်မှာရှိတဲ့ CONFIG ထဲမှာ တန်ဖိုးအတူတူ ပြောင်းထားပါ — ဈေး၊ ကြာချိန်နဲ့ နေရာအရေအတွက်ကို အဲဒီနေရာ တစ်ခုတည်းမှာပဲ သတ်မှတ်ထားတယ်။">Type new numbers and the cards above update straight away. To keep your numbers for good, set the same values in the CONFIG block at the top of this page's script — that is the one place the prices, durations and slot counts live.</p>
-          <div class="adjust-grid" id="adjustGrid"></div>
-          <button class="adj-reset" type="button" id="adjReset" data-en="Reset to CONFIG values" data-my="CONFIG တန်ဖိုးများ ပြန်ထားမယ်">Reset to CONFIG values</button>
-        </details>
       </section>
 
       <!-- ================= NEW TO EFOOTBALL ================= -->
@@ -736,6 +694,8 @@
         var CONFIG = {
           code: "M-CAQQJFFKRJT",
           messengerUrl: "https://m.me/christjrmm",
+          messengerPageId: "718530878004169",
+          messengerUsername: "christjrmm",
           tiers: [
             { nameEn: "Value Pack", nameMy: "တန်တဲ့ Pack", badgeEn: "Best value", badgeMy: "အတန်ဆုံး", chances: 10, price: 15000, days: 7, slots: 3 },
             { nameEn: "Quick Pack", nameMy: "အမြန် Pack", badgeEn: "Fastest", badgeMy: "အမြန်ဆုံး", chances: 8, price: 10000, days: 1, slots: null }
@@ -754,14 +714,12 @@
             full: "Full",
             order: "Order this pack",
             payLabel: "Pay with",
-            payNote: "Tap Order — your order text is copied and Messenger opens. Paste it there and I will send the payment details privately.",
+            payNote: "Tap Order — your order text is copied and Messenger opens (the app on your phone). Paste it there and I will send the payment details privately.",
             toastCode: "Code copied — see you in-game",
             toastOrder: "Order copied — opening Messenger… paste it there to order.",
             toastOrderFallback: "Opening Messenger — the order text could not be copied, please type your order there.",
             copied: "Copied!",
             copyCode: "Copy code",
-            adjChances: "Chances", adjPrice: "Price (Ks)", adjDays: "Duration (days)", adjSlots: "Slots left",
-            adjUnlimited: "Unlimited slots",
             orderMsg: function (t) {
               return "Hi! I want to order the " + t.nameEn + ": " + t.chances + " Chances — " +
                 fmt(t.price) + " Ks (done within " + t.days + (t.days === 1 ? " day" : " days") +
@@ -779,14 +737,12 @@
             full: "ပြည့်သွားပါပြီ",
             order: "ဒီ Pack ကို မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
-            payNote: "Order ကို နှိပ်ပါ — မှာယူစာ ကူးပြီးရင် Messenger ပွင့်လာမယ်။ အဲဒီမှာ Paste လုပ်လိုက်ရင် ငွေပေးချေမှု အသေးစိတ် သီးသန့် ပို့ပေးပါမယ်။",
+            payNote: "Order ကို နှိပ်ပါ — မှာယူစာ ကူးပြီးရင် Messenger ပွင့်လာမယ် (ဖုန်းမှာ App နဲ့ ပွင့်မယ်)။ အဲဒီမှာ Paste လုပ်လိုက်ရင် ငွေပေးချေမှု အသေးစိတ် သီးသန့် ပို့ပေးပါမယ်။",
             toastCode: "Code ကူးပြီးပါပြီ — ဂိမ်းထဲမှာ တွေ့ကြမယ်",
             toastOrder: "Order စာ ကူးပြီးပါပြီ — Messenger ဖွင့်နေပါတယ်… အဲဒီမှာ Paste လုပ်ပြီး မှာယူပါ။",
             toastOrderFallback: "Messenger ဖွင့်နေပါတယ် — Order စာ ကူးမရလို့ အဲဒီမှာ ကိုယ်တိုင် ရိုက်ထည့်ပြီး မှာယူပေးပါ။",
             copied: "ကူးပြီးပါပြီ!",
             copyCode: "Code ကူးမယ်",
-            adjChances: "Chances အရေအတွက်", adjPrice: "ဈေး (ကျပ်)", adjDays: "ကြာချိန် (ရက်)", adjSlots: "ကျန်တဲ့ နေရာ",
-            adjUnlimited: "နေရာ အကန့်အသတ်မရှိ",
             orderMsg: function (t) {
               return "မင်္ဂလာပါ! " + t.nameMy + " မှာချင်ပါတယ်: " + t.chances + " Chances — " +
                 fmt(t.price) + " ကျပ် (" + t.days + " ရက်အတွင်း ပြီးမယ်)။ Code: " + CONFIG.code;
@@ -834,10 +790,65 @@
             });
           } else if (fallbackCopy(text)) { done(); } else { onFail(); }
         }
+        function navigateTo(url) {
+          var a = document.createElement("a");
+          a.href = url;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+        function openMessengerApp() {
+          var webUrl = CONFIG.messengerUrl;
+          var pageId = CONFIG.messengerPageId;
+          var ua = navigator.userAgent || "";
+          var isAndroid = /Android/i.test(ua);
+          var isIOS = /iPhone|iPad|iPod/i.test(ua);
+          var isMobile = isAndroid || isIOS;
+
+          /* Desktop: no Messenger app deep link — open m.me in a new tab. */
+          if (!isMobile) {
+            try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
+            return;
+          }
+
+          /* Mobile: try the Messenger app first via its native scheme.
+             fb-messenger://user-thread/<pageId> opens the Page chat
+             directly in the app when Messenger is installed. If the
+             app does not take over within 1.6s (page stays visible),
+             fall back to the m.me web link. */
+          var appUrl = isAndroid
+            ? "intent://user-thread/" + pageId + "#Intent;scheme=fb-messenger;package=com.facebook.orca;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end"
+            : "fb-messenger://user-thread/" + pageId;
+
+          var fallbackTimer = setTimeout(function () {
+            cleanup();
+            try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
+          }, 1600);
+
+          function cleanup() {
+            clearTimeout(fallbackTimer);
+            document.removeEventListener("visibilitychange", onHidden);
+            window.removeEventListener("blur", onHidden);
+            window.removeEventListener("pagehide", onHidden);
+          }
+          function onHidden() {
+            /* App opened — the browser went to background. */
+            if (document.hidden || true) cleanup();
+          }
+          document.addEventListener("visibilitychange", onHidden);
+          window.addEventListener("blur", onHidden);
+          window.addEventListener("pagehide", onHidden);
+
+          try { navigateTo(appUrl); } catch (e) {
+            cleanup();
+            try { window.open(webUrl, "_blank", "noopener"); } catch (e2) {}
+          }
+        }
         function openMessengerDelayed() {
-          setTimeout(function () {
-            try { window.open(CONFIG.messengerUrl, "_blank", "noopener"); } catch (e) {}
-          }, 400);
+          /* Keep the short delay so the toast is seen and the clipboard
+             write settles before we try to hand off to the app. */
+          setTimeout(openMessengerApp, 350);
         }
 
         /* ---------- Days left ---------- */
@@ -904,58 +915,6 @@
           }
         }
 
-        /* ---------- Owner adjust panel ---------- */
-        function renderAdjust() {
-          var grid = document.getElementById("adjustGrid");
-          if (!grid) return;
-          var s = S();
-          var html = "";
-          for (var i = 0; i < tiers.length; i++) {
-            var t = tiers[i];
-            var unlim = t.slots === null;
-            html += '<div class="adjust-tier"><h4>' + (lang === "my" ? t.nameMy : t.nameEn) + ' — ' + t.chances + ' ' + s.chancesWord + '</h4>'
-              + '<div class="adj-row">'
-              + '<div class="adj-field"><label>' + s.adjChances + '</label><input type="number" min="1" step="1" value="' + t.chances + '" data-tier="' + i + '" data-field="chances" /></div>'
-              + '<div class="adj-field"><label>' + s.adjPrice + '</label><input type="number" min="0" step="500" value="' + t.price + '" data-tier="' + i + '" data-field="price" /></div>'
-              + '<div class="adj-field"><label>' + s.adjDays + '</label><input type="number" min="1" step="1" value="' + t.days + '" data-tier="' + i + '" data-field="days" /></div>'
-              + '<div class="adj-field"><label>' + s.adjSlots + '</label><input type="number" min="0" step="1" value="' + (unlim ? 0 : t.slots) + '" data-tier="' + i + '" data-field="slots"' + (unlim ? " disabled" : "") + ' /></div>'
-              + '</div>'
-              + '<label class="adj-check"><input type="checkbox" data-tier="' + i + '" data-field="unlimited"' + (unlim ? " checked" : "") + ' /> ' + s.adjUnlimited + '</label>'
-              + '</div>';
-          }
-          grid.innerHTML = html;
-          var inputs = grid.querySelectorAll("input");
-          for (var k = 0; k < inputs.length; k++) {
-            (function (inp) {
-              inp.addEventListener("input", onAdjust);
-              inp.addEventListener("change", onAdjust);
-            })(inputs[k]);
-          }
-        }
-        function onAdjust(e) {
-          var inp = e.target;
-          var idx = Number(inp.getAttribute("data-tier"));
-          var field = inp.getAttribute("data-field");
-          if (field === "unlimited") {
-            tiers[idx].slots = inp.checked ? null : 0;
-            renderAdjust();
-            renderServices();
-            return;
-          }
-          var v = parseInt(inp.value, 10);
-          if (isNaN(v) || v < 0) v = 0;
-          tiers[idx][field] = v;
-          renderServices();
-        }
-        var resetBtn = document.getElementById("adjReset");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", function () {
-            tiers = JSON.parse(JSON.stringify(CONFIG.tiers));
-            renderAdjust();
-            renderServices();
-          });
-        }
-
         /* ---------- Language switch ---------- */
         function setLang(next) {
           lang = next;
@@ -973,7 +932,6 @@
           if (bMy) bMy.classList.toggle("active", lang === "my");
           renderDays();
           renderServices();
-          renderAdjust();
           updateThemeLabel();
         }
         var bEn = document.getElementById("langEn");
@@ -1023,7 +981,6 @@
         /* ---------- Init ---------- */
         renderDays();
         renderServices();
-        renderAdjust();
         updateThemeLabel();
       })();
     </script>
