@@ -930,7 +930,7 @@
             <h2 data-en="Orders received" data-my="အလုပ်အပ်ထားတဲ့ မှတ်တမ်း">Orders received</h2>
             <span class="count-pill" id="countOrders">0</span>
           </div>
-          <p class="sec-lede" data-en="Screenshots of clients placing their orders — the Messenger chats where each job started." data-my="Client တွေ အလုပ်အပ်တဲ့ Screenshot တွေ — အလုပ်တစ်ခုချင်းစီ စတင်ခဲ့တဲ့ Messenger စကားပြောခန်းတွေ။">Screenshots of clients placing their orders — the Messenger chats where each job started.</p>
+          <p class="sec-lede" data-en="Screenshots of clients placing their orders — the Telegram chats where each job started." data-my="Client တွေ အလုပ်အပ်တဲ့ Screenshot တွေ — အလုပ်တစ်ခုချင်းစီ စတင်ခဲ့တဲ့ Telegram စကားပြောခန်းတွေ။">Screenshots of clients placing their orders — the Telegram chats where each job started.</p>
           <div class="proof-grid" id="proofOrders"></div>
           <div class="empty-state" id="emptyOrders">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.6-4.6a2 2 0 0 0-2.8 0L6 18"/></svg>
@@ -1067,13 +1067,11 @@
            ============================================================ */
         var CONFIG = {
           code: "M-CAQQJFFKRJT",
-          /* Messenger goes to the owner's PERSONAL profile — Christ Junior
-             (username christjrmm, ID 61571317841081) — NOT the Facebook Page.
-             The m.me link uses the numeric ID so it always lands on the
-             personal profile, never the Page inbox. */
-          messengerUrl: "https://m.me/61571317841081",
-          messengerUserId: "61571317841081",
-          messengerUsername: "christjrmm",
+          /* Orders go to the owner's Telegram — @itzm3rei (t.me/itzm3rei).
+             Facebook Messenger was used before, but the Facebook profile
+             was suspended, so Telegram is now the order contact. */
+          telegramUrl: "https://t.me/itzm3rei",
+          telegramUsername: "itzm3rei",
           /* --- Campaign progress — edit these two numbers --- */
           friendsJoined: 5,
           friendsGoal: 20,
@@ -1085,7 +1083,7 @@
           /* --- Proof page (#proof) — REAL screenshots only, never fake ones.
              To add a proof: save the (blurred) screenshot under assets/,
              then add one line below, e.g.
-             { src: "assets/proof-order-1.jpg", titleEn: "Value Pack order", titleMy: "Value Pack အလုပ်အပ်", noteEn: "Ordered via Messenger", noteMy: "Messenger ကနေ မှာထားတာ" }
+             { src: "assets/proof-order-1.jpg", titleEn: "Value Pack order", titleMy: "Value Pack အလုပ်အပ်", noteEn: "Ordered via Telegram", noteMy: "Telegram ကနေ မှာထားတာ" }
              Leave a list empty and the page shows its "not added yet" note. --- */
           proofs: {
             orders: [],
@@ -1095,7 +1093,7 @@
           /* --- Service history on the proof page, newest first.
              Add earlier events here as their proof is collected. --- */
           history: [
-            { titleEn: "Friend Invitation Campaign — Invitation Service", titleMy: "Friend Invitation Campaign — Invitation Service", period: "Dec 3, 2026 – Feb 4, 2027", current: true, noteEn: "The current campaign on the main page: Value Pack (10 Chances, 15,000 Ks, 7 days) and Quick Pack (8 Chances, 10,000 Ks, 1 day), paid by KPay or WavePay, ordered via Messenger.", noteMy: "Main Page မှာ လက်ရှိ Campaign: Value Pack (10 Chances, 15,000 ကျပ်, ၇ ရက်) နဲ့ Quick Pack (8 Chances, 10,000 ကျပ်, ၁ ရက်) — KPay / WavePay နဲ့ ပေးချေပြီး Messenger ကနေ မှာယူရတယ်။" }
+            { titleEn: "Friend Invitation Campaign — Invitation Service", titleMy: "Friend Invitation Campaign — Invitation Service", period: "Dec 3, 2026 – Feb 4, 2027", current: true, noteEn: "The current campaign on the main page: Value Pack (10 Chances, 15,000 Ks, 7 days) and Quick Pack (8 Chances, 10,000 Ks, 1 day), paid by KPay or WavePay, ordered via Telegram (@itzm3rei).", noteMy: "Main Page မှာ လက်ရှိ Campaign: Value Pack (10 Chances, 15,000 ကျပ်, ၇ ရက်) နဲ့ Quick Pack (8 Chances, 10,000 ကျပ်, ၁ ရက်) — KPay / WavePay နဲ့ ပေးချေပြီး Telegram (@itzm3rei) ကနေ မှာယူရတယ်။" }
           ]
         };
 
@@ -1109,12 +1107,12 @@
             slotsLeft: function (n) { return n === 1 ? "1 slot left" : n + " slots left"; },
             slotsUnlimited: "Unlimited slots · Always available",
             full: "Full",
-            order: "Order this pack",
+            order: "Order on Telegram",
             payLabel: "Pay with",
-            payNote: "Tap Order — your order text is copied and Messenger opens (the app on your phone). Paste it there and I will send the payment details privately.",
+            payNote: "Tap Order — Telegram opens with your order text ready to send. I will reply there with the payment details privately.",
             toastCode: "Code copied — see you in-game",
-            toastOrder: "Order copied — opening Messenger… paste it there to order.",
-            toastOrderFallback: "Opening Messenger — the order text could not be copied, please type your order there.",
+            toastOrder: "Opening Telegram… your order text is ready — just tap Send there.",
+            toastOrderFallback: "Opening Telegram — please type your order there if it is not prefilled.",
             copied: "Copied!",
             copyCode: "Copy code",
             orderMsg: function (t) {
@@ -1154,12 +1152,12 @@
             slotsLeft: function (n) { return "နေရာ " + n + " နေရာ ကျန်သေးတယ်"; },
             slotsUnlimited: "နေရာ အကန့်အသတ်မရှိ · အမြဲရနိုင်တယ်",
             full: "ပြည့်သွားပါပြီ",
-            order: "ဒီ Pack ကို မှာမယ်",
+            order: "Telegram မှာ မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
-            payNote: "Order ကို နှိပ်ပါ — မှာယူစာ ကူးပြီးရင် Messenger ပွင့်လာမယ် (ဖုန်းမှာ App နဲ့ ပွင့်မယ်)။ အဲဒီမှာ Paste လုပ်လိုက်ရင် ငွေပေးချေမှု အသေးစိတ် သီးသန့် ပို့ပေးပါမယ်။",
+            payNote: "Order ကို နှိပ်ပါ — Telegram ပွင့်လာပြီး မှာယူစာ အဆင်သင့် ပေါ်နေမယ်။ အဲဒီမှာ Send နှိပ်လိုက်ရင် ငွေပေးချေမှု အသေးစိတ် သီးသန့် ပြန်ပို့ပေးပါမယ်။",
             toastCode: "Code ကူးပြီးပါပြီ — ဂိမ်းထဲမှာ တွေ့ကြမယ်",
-            toastOrder: "Order စာ ကူးပြီးပါပြီ — Messenger ဖွင့်နေပါတယ်… အဲဒီမှာ Paste လုပ်ပြီး မှာယူပါ။",
-            toastOrderFallback: "Messenger ဖွင့်နေပါတယ် — Order စာ ကူးမရလို့ အဲဒီမှာ ကိုယ်တိုင် ရိုက်ထည့်ပြီး မှာယူပေးပါ။",
+            toastOrder: "Telegram ဖွင့်နေပါတယ်… မှာယူစာ အဆင်သင့်ပါ — Send နှိပ်ပြီး မှာယူပါ။",
+            toastOrderFallback: "Telegram ဖွင့်နေပါတယ် — မှာယူစာ မပေါ်ရင် အဲဒီမှာ ကိုယ်တိုင် ရိုက်ထည့်ပြီး မှာယူပေးပါ။",
             copied: "ကူးပြီးပါပြီ!",
             copyCode: "Code ကူးမယ်",
             orderMsg: function (t) {
@@ -1245,62 +1243,22 @@
           a.click();
           document.body.removeChild(a);
         }
-        function openMessengerApp() {
-          var webUrl = CONFIG.messengerUrl;
-          var userId = CONFIG.messengerUserId;
-          var ua = navigator.userAgent || "";
-          var isAndroid = /Android/i.test(ua);
-          var isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-          /* Desktop: no Messenger app to hand off to — open m.me in a new tab. */
-          if (!isAndroid && !isIOS) {
-            try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
-            return;
-          }
-
-          /* Mobile: hand off to the Messenger app via its native scheme —
-             fb-messenger://user-thread/<userId> opens the chat with
-             Christ Junior's personal profile (ID 61571317841081) in
-             the app — not the Facebook Page inbox. Give the app a full 2.5s to take over: a slow app
-             switch or a system app-chooser must not be overridden by the
-             web fallback. The moment this page hides or loses focus, the
-             app has taken over and the web fallback is cancelled for
-             good — it must never fire later and yank the visitor to the
-             web version after they return. Only if the page is still in
-             front of the visitor after 2.5s does m.me open. */
-          var appUrl = isAndroid
-            ? "intent://user-thread/" + userId + "#Intent;scheme=fb-messenger;package=com.facebook.orca;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end"
-            : "fb-messenger://user-thread/" + userId;
-
-          var handedOff = false;
-          function cleanup() {
-            document.removeEventListener("visibilitychange", onVisibility);
-            window.removeEventListener("blur", markHandedOff);
-            window.removeEventListener("pagehide", markHandedOff);
-          }
-          function markHandedOff() { handedOff = true; cleanup(); }
-          function onVisibility() { if (document.hidden) markHandedOff(); }
-          document.addEventListener("visibilitychange", onVisibility);
-          window.addEventListener("blur", markHandedOff);
-          window.addEventListener("pagehide", markHandedOff);
-
-          setTimeout(function () {
-            cleanup();
-            if (!handedOff && !document.hidden) {
-              try { window.open(webUrl, "_blank", "noopener"); } catch (e) { navigateTo(webUrl); }
-            }
-          }, 2500);
-
-          try { navigateTo(appUrl); } catch (e) { /* fallback timer still runs */ }
+        function telegramOrderUrl(msg) {
+          /* t.me link with the order text prefilled — Telegram opens
+             the chat with @itzm3rei and puts the text in the draft
+             box, so the visitor only has to tap Send. */
+          return CONFIG.telegramUrl + "?text=" + encodeURIComponent(msg || "");
         }
-        function openMessengerDelayed() {
-          /* Kept for compatibility — now opens IMMEDIATELY in the same
-             tap. Any setTimeout / Promise wait here breaks the handoff:
-             iOS and Android only treat a navigation as "from the tap"
-             while it happens synchronously inside the click handler.
-             The old 150ms delay is exactly why taps landed on the
-             Messenger website instead of the app. */
-          openMessengerApp();
+        function openTelegram(msg) {
+          var url = telegramOrderUrl(msg);
+          /* Open synchronously inside the tap so mobile browsers hand
+             off to the Telegram app instead of treating it as a
+             background popup. t.me itself redirects to the app when
+             Telegram is installed, and to the web version otherwise. */
+          try {
+            var w = window.open(url, "_blank", "noopener");
+            if (!w) navigateTo(url);
+          } catch (e) { navigateTo(url); }
         }
 
         /* ---------- Days left ---------- */
@@ -1343,7 +1301,7 @@
         /* ---------- Services ---------- */
         var clockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
         var usersSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-        var msgSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+        var msgSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
 
         function renderServices() {
           var grid = document.getElementById("svcGrid");
@@ -1383,18 +1341,17 @@
                 var t = tiers[Number(btn.getAttribute("data-order"))];
                 if (!t || t.slots === 0) return;
                 var msg = S().orderMsg(t);
-                /* Copy SYNCHRONOUSLY first (execCommand runs inside this
-                   tap), then open Messenger in the SAME tap. Waiting for
-                   the async Clipboard API before opening is what sent
-                   visitors to the website instead of the app — the
-                   browser no longer counted it as a tap. The async API
-                   still runs as a best-effort backup afterwards. */
+                /* Open Telegram SYNCHRONOUSLY in this same tap, with the
+                   order text prefilled via the t.me ?text= parameter —
+                   the visitor just taps Send in Telegram. Also copy the
+                   text as a backup in case the prefill does not carry
+                   over on their Telegram version. */
                 var copiedSync = fallbackCopy(msg);
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                   try { navigator.clipboard.writeText(msg).catch(function () {}); } catch (e) {}
                 }
-                showToast(copiedSync ? S().toastOrder : S().toastOrderFallback);
-                openMessengerApp();
+                showToast(S().toastOrder);
+                openTelegram(msg);
               });
             })(btns[j]);
           }
