@@ -737,20 +737,20 @@
 
     </div>
 
-    <!-- Owner adjust — hidden from visitors. Opens only with #owner at the
-         end of the page address, or by tapping the invitation code 5 times. -->
+    <!-- Owner adjust — hidden from visitors. Opens only with the
+         owner's secret link. -->
     <div class="owner-backdrop" id="ownerPanel" hidden>
       <div class="owner-card" role="dialog" aria-labelledby="ownerTitle">
         <div class="owner-head">
           <h3 id="ownerTitle">Owner adjust</h3>
           <button type="button" class="owner-close" id="ownerClose" aria-label="Close owner panel">&times;</button>
         </div>
-        <p class="owner-note">Visitors never see this panel. To open it again: add <b>#owner</b> to the end of the page address, or tap the invitation code 5 times.<br /><br /><b>To change prices / days yourself for everyone:</b> edit the numbers in the <b>CONFIG — EDIT HERE</b> block on GitHub (index.html → ✏️ Edit → search “EDIT HERE” → change the numbers → Commit). That is the lasting change.<br />This panel is a quick preview: tap Apply to check how new numbers look, then tap <b>Copy numbers for GitHub</b> and paste them over the CONFIG block — or just send the numbers in chat and ask for the update. Panel previews reset on reload.</p>
+        <p class="owner-note">Visitors never see this panel. To open it again: use your <b>secret owner link</b> — bookmark it on your phone and laptop, and do not share it.<br /><br /><b>To change prices / days yourself for everyone:</b> edit the numbers in the <b>CONFIG — EDIT HERE</b> block on GitHub (index.html → ✏️ Edit → search “EDIT HERE” → change the numbers → Commit). That is the lasting change.<br />This panel is a quick preview: tap Apply to check how new numbers look, then tap <b>Copy numbers for GitHub</b> and paste them over the CONFIG block — or just send the numbers in chat and ask for the update. Panel previews reset on reload.</p>
         <div class="owner-stats" id="visitorStats">
           <h4>Website visitors</h4>
           <div class="owner-stats-row"><span>Total views</span><b id="visitorViews">…</b></div>
           <div class="owner-stats-row"><span>Unique browsers</span><b id="visitorUnique">…</b></div>
-          <p class="owner-stats-note" id="visitorStatsNote">Counting since 11 Dec 2026. Unique browsers is close to people, not exact — one person on phone + laptop counts twice. This browser is not counted after opening #owner once.</p>
+          <p class="owner-stats-note" id="visitorStatsNote">Counting since 11 Dec 2026. Unique browsers is close to people, not exact — one person on phone + laptop counts twice. This browser is not counted after opening the secret owner link once.</p>
         </div>
         <label class="owner-field"><span>Friends joined (of 20)</span><input type="number" id="ownerFriends" min="0" max="20" step="1" inputmode="numeric" /></label>
         <div id="ownerTiers"></div>
@@ -762,6 +762,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script>window.__efOwnerHash = "#private-sJbvFnqyVUyD69OH98LUdCbI3yRWX3Z8";</script>
     <script>
       (function () {
         "use strict";
@@ -1152,8 +1153,7 @@
 
         /* ---------- Owner adjust panel ----------
            Hidden from visitors: no button or link anywhere on the page.
-           The owner opens it with #owner at the end of the page address,
-           or by tapping the invitation code 5 times quickly. Edits apply
+           The owner opens it only with the secret owner link. Edits apply
            to this view only (same as the old panel) — lasting changes
            still go through the CONFIG block above. */
         var ownerPanel = document.getElementById("ownerPanel");
@@ -1287,27 +1287,17 @@
           ownerPanel.addEventListener("click", function (e) { if (e.target === ownerPanel) closeOwner(); });
         }
 
-        /* Secret owner access: tap the invitation code 5 times within 2s. */
-        var codeEl = document.getElementById("inviteCode");
-        var tapTimes = [];
-        if (codeEl) {
-          codeEl.addEventListener("click", function () {
-            var now = Date.now();
-            tapTimes.push(now);
-            tapTimes = tapTimes.filter(function (t) { return now - t < 2000; });
-            if (tapTimes.length >= 5) {
-              tapTimes = [];
-              if (ownerPanel && ownerPanel.hidden) openOwner(); else closeOwner();
-            }
-          });
-        }
 
         /* ---------- Init ---------- */
         renderDays();
         renderProgress();
         renderServices();
         updateThemeLabel();
-        if (window.location.hash === "#owner") openOwner();
+        function checkOwnerHash() {
+          if (window.__efOwnerHash && window.location.hash === window.__efOwnerHash) openOwner();
+        }
+        window.addEventListener("hashchange", checkOwnerHash);
+        checkOwnerHash();
       })();
     </script>
     <script id="visitorCounter">
@@ -1317,10 +1307,10 @@
          /get only reads. No cookies and no personal data are sent by
          this page — just the counter name. "Unique browsers" uses one
          localStorage flag on the visitor's own browser, so it is close
-         to people, not exact. Opening the page with #owner never counts
-         that visit and marks that browser as the owner's, so the owner's
-         own phone/laptop stay out of the numbers after one #owner visit
-         on each. Every failure here is silent: the page and the Order
+         to people, not exact. Opening the page with the secret owner
+         link never counts that visit and marks that browser as the
+         owner's, so the owner's own phone/laptop stay out of the
+         numbers after one secret-link visit on each. Every failure here is silent: the page and the Order
          buttons must work even if the counter service is down.
          Note: this is a static page, so the counter name below is public
          in the page source — treat the numbers as a guide, not exact evidence. */
@@ -1361,7 +1351,10 @@
         function read(key) { return request("/get/" + NS + "/" + key); }
 
         var store = storage();
-        var isOwner = window.location.hash === "#owner";
+        function hasOwnerHash() {
+          return !!(window.__efOwnerHash && window.location.hash === window.__efOwnerHash);
+        }
+        var isOwner = hasOwnerHash();
         if (isOwner && store) {
           try { store.setItem(OWNER_KEY, "1"); } catch (e) {}
         }
@@ -1381,8 +1374,7 @@
           }).catch(function () { show("visitorUnique", "unavailable"); });
         }
 
-        /* Refresh the numbers whenever the hidden owner panel opens
-           (#owner, or tapping the invitation code 5 times). */
+        /* Refresh the numbers whenever the hidden owner panel opens. */
         var panel = document.getElementById("ownerPanel");
         if (panel && window.MutationObserver) {
           new window.MutationObserver(function () {
@@ -1390,6 +1382,14 @@
           }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
         }
         if (isOwner) loadStats();
+        /* Secret link pasted into an already-open page: exclude this
+           browser from future visits (a visit already counted on the
+           normal load cannot be undone) and show the numbers. */
+        window.addEventListener("hashchange", function () {
+          if (!hasOwnerHash()) return;
+          if (store) { try { store.setItem(OWNER_KEY, "1"); } catch (e) {} }
+          loadStats();
+        });
 
         /* Count this visit — never for the owner, never on a local copy. */
         var host = window.location.hostname || "";
