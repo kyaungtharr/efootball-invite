@@ -522,6 +522,17 @@
         font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.5;
         padding: 10px 12px; resize: vertical;
       }
+      .owner-stats {
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); padding: 12px 14px; margin: 12px 0 16px;
+      }
+      .owner-stats h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+      .owner-stats-row {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+        font-size: 14.5px; font-weight: 600; padding: 3px 0;
+      }
+      .owner-stats-row b { font-size: 20px; font-weight: 800; }
+      .owner-stats-note { color: var(--ink-soft); font-size: 12.5px; margin: 8px 0 0; }
       @media (min-width: 700px) { .owner-backdrop { align-items: center; } }
 
       @media (max-width: 860px) {
@@ -735,6 +746,12 @@
           <button type="button" class="owner-close" id="ownerClose" aria-label="Close owner panel">&times;</button>
         </div>
         <p class="owner-note">Visitors never see this panel. To open it again: add <b>#owner</b> to the end of the page address, or tap the invitation code 5 times.<br /><br /><b>To change prices / days yourself for everyone:</b> edit the numbers in the <b>CONFIG — EDIT HERE</b> block on GitHub (index.html → ✏️ Edit → search “EDIT HERE” → change the numbers → Commit). That is the lasting change.<br />This panel is a quick preview: tap Apply to check how new numbers look, then tap <b>Copy numbers for GitHub</b> and paste them over the CONFIG block — or just send the numbers in chat and ask for the update. Panel previews reset on reload.</p>
+        <div class="owner-stats" id="visitorStats">
+          <h4>Website visitors</h4>
+          <div class="owner-stats-row"><span>Total views</span><b id="visitorViews">…</b></div>
+          <div class="owner-stats-row"><span>Unique browsers</span><b id="visitorUnique">…</b></div>
+          <p class="owner-stats-note" id="visitorStatsNote">Counting since 11 Dec 2026. Unique browsers is close to people, not exact — one person on phone + laptop counts twice. This browser is not counted after opening #owner once.</p>
+        </div>
         <label class="owner-field"><span>Friends joined (of 20)</span><input type="number" id="ownerFriends" min="0" max="20" step="1" inputmode="numeric" /></label>
         <div id="ownerTiers"></div>
         <button type="button" class="owner-apply" id="ownerApply">Apply preview</button>
@@ -1291,6 +1308,100 @@
         renderServices();
         updateThemeLabel();
         if (window.location.hash === "#owner") openOwner();
+      })();
+    </script>
+    <script id="visitorCounter">
+      /* ---------- Visitor counter (owner stats only) ----------
+         Customers never see any number. Counts live in Abacus, a free
+         no-account counter API (abacus.jasoncameron.dev): /hit adds 1,
+         /get only reads. No cookies and no personal data are sent by
+         this page — just the counter name. "Unique browsers" uses one
+         localStorage flag on the visitor's own browser, so it is close
+         to people, not exact. Opening the page with #owner never counts
+         that visit and marks that browser as the owner's, so the owner's
+         own phone/laptop stay out of the numbers after one #owner visit
+         on each. Every failure here is silent: the page and the Order
+         buttons must work even if the counter service is down.
+         Note: this is a static page, so the counter name below is public
+         in the page source — treat the numbers as a guide, not exact evidence. */
+      (function () {
+        "use strict";
+        var API = "https://abacus.jasoncameron.dev";
+        var NS = "kyaungtharr-efootball-invite-7f3a";
+        var SEEN_KEY = "efInviteSeenV1";
+        var OWNER_KEY = "efInviteOwnerV1";
+
+        function storage() {
+          try {
+            var k = "__ef_probe__";
+            window.localStorage.setItem(k, "1");
+            window.localStorage.removeItem(k);
+            return window.localStorage;
+          } catch (e) { return null; }
+        }
+        function request(path) {
+          var opts = { cache: "no-store" };
+          var timer = null;
+          if (window.AbortController) {
+            var ctrl = new AbortController();
+            opts.signal = ctrl.signal;
+            timer = setTimeout(function () { ctrl.abort(); }, 5000);
+          }
+          return fetch(API + path, opts).then(function (r) {
+            if (timer) clearTimeout(timer);
+            if (r.status === 404) return { value: 0 }; /* counter not created yet */
+            if (!r.ok) throw new Error("counter " + r.status);
+            return r.json();
+          }, function (e) {
+            if (timer) clearTimeout(timer);
+            throw e;
+          });
+        }
+        function hit(key) { return request("/hit/" + NS + "/" + key); }
+        function read(key) { return request("/get/" + NS + "/" + key); }
+
+        var store = storage();
+        var isOwner = window.location.hash === "#owner";
+        if (isOwner && store) {
+          try { store.setItem(OWNER_KEY, "1"); } catch (e) {}
+        }
+
+        function show(id, text) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = text;
+        }
+        function loadStats() {
+          show("visitorViews", "…");
+          show("visitorUnique", "…");
+          read("views").then(function (d) {
+            show("visitorViews", String(d.value));
+          }).catch(function () { show("visitorViews", "unavailable"); });
+          read("unique-browsers").then(function (d) {
+            show("visitorUnique", String(d.value));
+          }).catch(function () { show("visitorUnique", "unavailable"); });
+        }
+
+        /* Refresh the numbers whenever the hidden owner panel opens
+           (#owner, or tapping the invitation code 5 times). */
+        var panel = document.getElementById("ownerPanel");
+        if (panel && window.MutationObserver) {
+          new window.MutationObserver(function () {
+            if (!panel.hidden) loadStats();
+          }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+        }
+        if (isOwner) loadStats();
+
+        /* Count this visit — never for the owner, never on a local copy. */
+        var host = window.location.hostname || "";
+        var isLocal = host === "" || host === "localhost" || host === "127.0.0.1";
+        var ownerBrowser = !!(store && store.getItem(OWNER_KEY));
+        if (isOwner || ownerBrowser || isLocal || !window.fetch) return;
+        hit("views").catch(function () {});
+        if (store && !store.getItem(SEEN_KEY)) {
+          hit("unique-browsers").then(function () {
+            try { store.setItem(SEEN_KEY, "1"); } catch (e) {}
+          }).catch(function () {});
+        }
       })();
     </script>
   </body>
