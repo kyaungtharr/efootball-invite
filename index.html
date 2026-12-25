@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="eFootball Friend Invitation Campaign — use invitation code M-CAQQJFFKRJT as a new player and earn Epic Chance Deals. Campaign runs Dec 3, 2026 to Feb 4, 2027. Invitation service packs: 10 Chances for 10,000 Ks (7 days), 8 Chances for 8,000 Ks (1 day). KPay and WavePay accepted." />
+    <meta name="description" content="eFootball Friend Invitation Campaign — use invitation code M-CAQQJFFKRJT as a new player and earn Epic Chance Deals. Campaign runs Dec 3, 2026 to Feb 4, 2027. Invitation service packs: 10 Chances for 10,000 Ks (7 days), 8 Chances for 8,000 Ks (1 day), Group Promo 8 Chances for 5,000 Ks (limited slots). KPay and WavePay accepted." />
     <link rel="icon" href="data:," />
     <title>eFootball Friend Invitation — Code M-CAQQJFFKRJT</title>
     <script>
@@ -809,7 +809,13 @@
                        (this is the "ရက်" on each pack card)
            - slots   : places left — a number (e.g. 3),
                        0 = Full (ordering disabled),
-                       null = Unlimited (never shows Full)
+                       null = Unlimited (never shows Full),
+                       "limited" = shows "Limited slots", no number,
+                       ordering stays open (use this for the
+                       Group Promo until you know a real count)
+           - The third card (Group Promo) is the Quick Pack at the
+             group price. When the promo ends, set its slots to 0
+             to show it as Full, or delete that line from tiers.
            ============================================================ */
         var CONFIG = {
           code: "M-CAQQJFFKRJT",
@@ -830,7 +836,12 @@
           /* --- Service packs — edit price / days / slots here --- */
           tiers: [
             { nameEn: "Value Pack", nameMy: "တန်တဲ့ Pack", badgeEn: "Best value", badgeMy: "အတန်ဆုံး", chances: 10, price: 10000, days: 7, slots: 0 },
-            { nameEn: "Quick Pack", nameMy: "အမြန် Pack", badgeEn: "Fastest", badgeMy: "အမြန်ဆုံး", chances: 8, price: 8000, days: 1, slots: null }
+            { nameEn: "Quick Pack", nameMy: "အမြန် Pack", badgeEn: "Fastest", badgeMy: "အမြန်ဆုံး", chances: 8, price: 8000, days: 1, slots: null },
+            /* Group Promo — same Quick Pack (8 Chances, 1 day) at the
+               group price. "limited" = no slot number shown, ordering
+               open. Set slots to a number for "N slots left", or 0 to
+               close the promo. */
+            { nameEn: "Group Promo", nameMy: "Group Promo", badgeEn: "Quick Pack", badgeMy: "အမြန် Pack", chances: 8, price: 5000, days: 1, slots: "limited" }
           ]
         };
 
@@ -843,6 +854,7 @@
             doneWithin: function (d) { return "Done within " + d + (d === 1 ? " day" : " days"); },
             slotsLeft: function (n) { return n === 1 ? "1 slot left" : n + " slots left"; },
             slotsUnlimited: "Unlimited slots · Always available",
+            slotsLimited: "Limited slots",
             full: "Full",
             order: "Order on Telegram",
             payLabel: "Pay with",
@@ -886,6 +898,7 @@
             doneWithin: function (d) { return d + " ရက်အတွင်း ပြီးမယ်"; },
             slotsLeft: function (n) { return "နေရာ " + n + " နေရာ ကျန်သေးတယ်"; },
             slotsUnlimited: "နေရာ အကန့်အသတ်မရှိ · အမြဲရနိုင်တယ်",
+            slotsLimited: "နေရာ အကန့်အသတ်ရှိ",
             full: "ပြည့်သွားပါပြီ",
             order: "Telegram မှာ မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
@@ -1045,8 +1058,9 @@
           for (var i = 0; i < tiers.length; i++) {
             var t = tiers[i];
             var isFull = t.slots === 0;
-            var slotsClass = t.slots === null ? "slots-ok" : (isFull ? "slots-full" : (t.slots <= 3 ? "slots-low" : "slots-ok"));
-            var slotsText = t.slots === null ? s.slotsUnlimited : (isFull ? s.full : s.slotsLeft(t.slots));
+            var isLimited = t.slots === "limited";
+            var slotsClass = t.slots === null ? "slots-ok" : (isFull ? "slots-full" : ((isLimited || t.slots <= 3) ? "slots-low" : "slots-ok"));
+            var slotsText = t.slots === null ? s.slotsUnlimited : (isFull ? s.full : (isLimited ? s.slotsLimited : s.slotsLeft(t.slots)));
             var per = t.chances > 0 ? Math.round(t.price / t.chances) : 0;
             html += '<article class="svc-card' + (i === 0 ? " featured" : "") + (isFull ? " is-full" : "") + '">'
               + '<div class="svc-top"><span class="svc-name">' + (lang === "my" ? t.nameMy : t.nameEn) + '</span>'
@@ -1195,27 +1209,32 @@
           for (var i = 0; i < tiers.length; i++) {
             var t = tiers[i];
             var unlim = t.slots === null;
+            var limited = t.slots === "limited";
+            var noCount = unlim || limited;
             html += '<fieldset class="owner-tier"><legend>' + t.nameEn + '</legend>'
               + '<label><span>Chances</span><input type="number" min="0" step="1" inputmode="numeric" data-f="chances" data-i="' + i + '" value="' + t.chances + '" /></label>'
               + '<label><span>Price (Ks)</span><input type="number" min="0" step="500" inputmode="numeric" data-f="price" data-i="' + i + '" value="' + t.price + '" /></label>'
               + '<label><span>Days to complete</span><input type="number" min="0" step="1" inputmode="numeric" data-f="days" data-i="' + i + '" value="' + t.days + '" /></label>'
-              + '<label><span>Slots left</span><input type="number" min="0" step="1" inputmode="numeric" data-f="slots" data-i="' + i + '" value="' + (unlim ? lastSlots[i] : t.slots) + '"' + (unlim ? " disabled" : "") + ' /></label>'
+              + '<label><span>Slots left</span><input type="number" min="0" step="1" inputmode="numeric" data-f="slots" data-i="' + i + '" value="' + (noCount ? lastSlots[i] : t.slots) + '"' + (noCount ? " disabled" : "") + ' /></label>'
               + '<label class="owner-check"><input type="checkbox" data-f="unlimited" data-i="' + i + '"' + (unlim ? " checked" : "") + ' /><span>Unlimited slots</span></label>'
+              + '<label class="owner-check"><input type="checkbox" data-f="limited" data-i="' + i + '"' + (limited ? " checked" : "") + ' /><span>Limited slots (no count)</span></label>'
               + '</fieldset>';
           }
           ownerTiers.innerHTML = html;
-          var checks = ownerTiers.querySelectorAll('[data-f="unlimited"]');
+          var checks = ownerTiers.querySelectorAll('[data-f="unlimited"], [data-f="limited"]');
           for (var c = 0; c < checks.length; c++) {
             (function (chk) {
               chk.addEventListener("change", function () {
                 var idx = Number(chk.getAttribute("data-i"));
+                var other = ownerTiers.querySelector('[data-f="' + (chk.getAttribute("data-f") === "unlimited" ? "limited" : "unlimited") + '"][data-i="' + idx + '"]');
                 var slotInput = ownerTiers.querySelector('[data-f="slots"][data-i="' + idx + '"]');
                 if (!slotInput) return;
                 if (chk.checked) {
+                  if (other) other.checked = false;
                   var v = parseInt(slotInput.value, 10);
                   if (!isNaN(v)) lastSlots[idx] = v;
                   slotInput.disabled = true;
-                } else {
+                } else if (!(other && other.checked)) {
                   /* Restore the last real number — never slam to 0 = Full. */
                   slotInput.disabled = false;
                   slotInput.value = lastSlots[idx];
@@ -1238,13 +1257,15 @@
           if (ownerTiers) {
             for (var i = 0; i < tiers.length; i++) {
               var get = function (field) { return ownerTiers.querySelector('[data-f="' + field + '"][data-i="' + i + '"]'); };
-              var chEl = get("chances"), prEl = get("price"), dyEl = get("days"), slEl = get("slots"), unEl = get("unlimited");
-              if (!chEl || !prEl || !dyEl || !slEl || !unEl) continue;
+              var chEl = get("chances"), prEl = get("price"), dyEl = get("days"), slEl = get("slots"), unEl = get("unlimited"), limEl = get("limited");
+              if (!chEl || !prEl || !dyEl || !slEl || !unEl || !limEl) continue;
               var ch = parseInt(chEl.value, 10); if (!isNaN(ch) && ch >= 0) tiers[i].chances = ch;
               var pr = parseInt(prEl.value, 10); if (!isNaN(pr) && pr >= 0) tiers[i].price = pr;
               var dy = parseInt(dyEl.value, 10); if (!isNaN(dy) && dy >= 0) tiers[i].days = dy;
               if (unEl.checked) {
                 tiers[i].slots = null;
+              } else if (limEl.checked) {
+                tiers[i].slots = "limited";
               } else {
                 var sl = parseInt(slEl.value, 10);
                 tiers[i].slots = isNaN(sl) ? lastSlots[i] : Math.max(0, sl);
@@ -1268,12 +1289,13 @@
           if (ownerTiers) {
             for (var i = 0; i < out.tiers.length; i++) {
               var get = function (field) { return ownerTiers.querySelector('[data-f="' + field + '"][data-i="' + i + '"]'); };
-              var chEl = get("chances"), prEl = get("price"), dyEl = get("days"), slEl = get("slots"), unEl = get("unlimited");
-              if (!chEl || !prEl || !dyEl || !slEl || !unEl) continue;
+              var chEl = get("chances"), prEl = get("price"), dyEl = get("days"), slEl = get("slots"), unEl = get("unlimited"), limEl = get("limited");
+              if (!chEl || !prEl || !dyEl || !slEl || !unEl || !limEl) continue;
               var ch = parseInt(chEl.value, 10); if (!isNaN(ch) && ch >= 0) out.tiers[i].chances = ch;
               var pr = parseInt(prEl.value, 10); if (!isNaN(pr) && pr >= 0) out.tiers[i].price = pr;
               var dy = parseInt(dyEl.value, 10); if (!isNaN(dy) && dy >= 0) out.tiers[i].days = dy;
               if (unEl.checked) { out.tiers[i].slots = null; }
+              else if (limEl.checked) { out.tiers[i].slots = "limited"; }
               else { var sl = parseInt(slEl.value, 10); out.tiers[i].slots = isNaN(sl) ? lastSlots[i] : Math.max(0, sl); }
             }
           }
@@ -1286,7 +1308,7 @@
           lines.push("tiers: [");
           for (var i = 0; i < d.tiers.length; i++) {
             var t = d.tiers[i];
-            lines.push('  { nameEn: "' + t.nameEn + '", nameMy: "' + t.nameMy + '", badgeEn: "' + t.badgeEn + '", badgeMy: "' + t.badgeMy + '", chances: ' + t.chances + ", price: " + t.price + ", days: " + t.days + ", slots: " + (t.slots === null ? "null" : t.slots) + " }" + (i < d.tiers.length - 1 ? "," : ""));
+            lines.push('  { nameEn: "' + t.nameEn + '", nameMy: "' + t.nameMy + '", badgeEn: "' + t.badgeEn + '", badgeMy: "' + t.badgeMy + '", chances: ' + t.chances + ", price: " + t.price + ", days: " + t.days + ", slots: " + (t.slots === null ? "null" : (t.slots === "limited" ? '"limited"' : t.slots)) + " }" + (i < d.tiers.length - 1 ? "," : ""));
           }
           lines.push("]");
           return lines.join("\n");
